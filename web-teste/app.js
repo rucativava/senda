@@ -41,6 +41,7 @@ let overlays = store.get('overlays', { hillshade: false, hiking: false, cycling:
 let actIdx = Math.min(store.get('act', 0), ACTIVITIES.length - 1);
 let routingOn = true;
 let planning = true;
+let opts = Object.assign({ markers: true, arrows: true }, store.get('opts', {}));
 const COLORS = ['#FFDE00', '#00D1FF', '#FF3EA5', '#3DDC84', '#FF8A00', '#A78BFF'];
 // A route: anchors pts [lng, lat] and legs {c: [[lng,lat,z?], ...]} between anchor i and i+1
 const newRoute = (n) => ({ id: Date.now() + Math.random(), name: 'Route ' + n, color: COLORS[(n - 1) % COLORS.length], visible: true, pts: [], legs: [] });
@@ -84,12 +85,16 @@ function applyLayers() {
       map.addLayer({ id: lid, type: 'raster', source: lid, paint: { 'raster-opacity': 0.85 } });
     }
   });
-  ['others-casing', 'others-line', 'route-casing', 'route-line', 'anchors'].forEach((id) => map.getLayer(id) && map.removeLayer(id));
+  if (!map.hasImage('arrow')) map.addImage('arrow', arrowImage());
+  ['others-casing', 'others-line', 'others-arrows', 'route-casing', 'route-line', 'route-arrows', 'anchors'].forEach((id) => map.getLayer(id) && map.removeLayer(id));
   const lay = { 'line-join': 'round', 'line-cap': 'round' };
   map.addLayer({ id: 'others-casing', type: 'line', source: 'others', layout: lay, paint: { 'line-color': '#0A0B0E', 'line-width': 6, 'line-opacity': 0.8 } });
   map.addLayer({ id: 'others-line', type: 'line', source: 'others', layout: lay, paint: { 'line-color': ['get', 'c'], 'line-width': 3 } });
   map.addLayer({ id: 'route-casing', type: 'line', source: 'route', layout: lay, paint: { 'line-color': '#0A0B0E', 'line-width': 8 } });
   map.addLayer({ id: 'route-line', type: 'line', source: 'route', layout: lay, paint: { 'line-color': ['get', 'c'], 'line-width': 4 } });
+  const arrows = (id, source) => map.addLayer({ id, type: 'symbol', source, layout: { 'symbol-placement': 'line', 'symbol-spacing': 90, 'icon-image': 'arrow', 'icon-size': 0.6, 'icon-allow-overlap': true, 'icon-ignore-placement': true, 'icon-rotation-alignment': 'map', visibility: opts.arrows ? 'visible' : 'none' } });
+  arrows('others-arrows', 'others');
+  arrows('route-arrows', 'route');
   map.addLayer({
     id: 'anchors', type: 'circle', source: 'anchors',
     paint: {
@@ -102,8 +107,38 @@ function applyLayers() {
   drawRoute();
 }
 map.on('style.load', applyLayers);
+function arrowImage() {
+  const c = document.createElement('canvas'); c.width = c.height = 32;
+  const x = c.getContext('2d');
+  x.lineCap = x.lineJoin = 'round';
+  x.beginPath(); x.moveTo(10, 8); x.lineTo(22, 16); x.lineTo(10, 24);
+  x.strokeStyle = '#0A0B0E'; x.lineWidth = 7; x.stroke();
+  x.strokeStyle = '#fff'; x.lineWidth = 3; x.stroke();
+  return x.getImageData(0, 0, 32, 32);
+}
 const empty = () => ({ type: 'FeatureCollection', features: [] });
 
+let kmMarkers = [];
+function drawMarkers() {
+  kmMarkers.forEach((m) => m.remove()); kmMarkers = [];
+  if (!opts.markers) return;
+  routes.forEach((r, ri) => {
+    if (!r.visible) return;
+    const c = allCoords(r.legs); if (c.length < 2) return;
+    let total = 0; const xs = [0];
+    for (let i = 1; i < c.length; i++) { total += hav(c[i - 1], c[i]); xs.push(total); }
+    const km = total / 1000;
+    const step = km > 120 ? 20 : km > 50 ? 10 : km > 20 ? 5 : km > 8 ? 2 : 1;
+    let k = 1, i = 1;
+    for (let d = step * 1000; d < total - 200; d += step * 1000, k++) {
+      while (xs[i] < d) i++;
+      const f = (d - xs[i - 1]) / ((xs[i] - xs[i - 1]) || 1);
+      const p = [c[i - 1][0] + (c[i][0] - c[i - 1][0]) * f, c[i - 1][1] + (c[i][1] - c[i - 1][1]) * f];
+      const el = document.createElement('div'); el.className = 'km'; el.textContent = k * step; el.style.borderColor = r.color;
+      kmMarkers.push(new maplibregl.Marker({ element: el }).setLngLat(p).addTo(map));
+    }
+  });
+}
 function allCoords(rl = legs) {
   const out = [];
   rl.forEach((l, i) => l.c.forEach((c, j) => { if (i === 0 || j > 0) out.push(c); }));
@@ -127,6 +162,7 @@ function drawRoute() {
   updateStats();
   renderRoutes();
   saveRoutes();
+  drawMarkers();
 }
 
 /* ---------- routing ---------- */
@@ -257,16 +293,12 @@ function updateStats() {
   $('s-dn').textContent = '−' + fmt(m.dn) + ' m';
   $('s-h').textContent = fmt(m.hi) + ' m';
   $('s-t').textContent = time(m.hours);
-  // profiles of every visible route with elevation, on one common scale so they can be compared
-  const all = routes.map((r, i) => ({ r, i, m: i === active ? m : metrics(allCoords(r.legs)) })).filter((x) => x.m && x.m.hasZ && x.r.visible);
-  const tot = Math.max(...all.map((x) => x.m.dist)) || 1;
-  const zs = all.flatMap((x) => x.m.c.map((p) => p[2]));
+  // profile of the selected route only
+  const tot = m.dist || 1;
+  const zs = m.c.map((p) => p[2]);
   const mn = Math.min(...zs) - 10, mx = Math.max(...zs) + 10;
-  const line = (x) => x.m.c.map((p, k) => `${(x.m.xs[k] / tot) * 1000},${108 - ((p[2] - mn) / (mx - mn)) * 100}`).join(' ');
-  let svg = '';
-  all.filter((x) => x.i !== active).forEach((x) => { svg += `<polyline points="${line(x)}" fill="none" stroke="${x.r.color}" stroke-width="1.5" opacity=".8" vector-effect="non-scaling-stroke"/>`; });
-  const a = all.find((x) => x.i === active);
-  if (a) { const pp = line(a); svg += `<polygon points="0,112 ${pp} ${(a.m.dist / tot) * 1000},112" fill="${R().color}33"/><polyline points="${pp}" fill="none" stroke="${R().color}" stroke-width="2" vector-effect="non-scaling-stroke"/>`; }
+  const pp = m.c.map((p, k) => `${(m.xs[k] / tot) * 1000},${108 - ((p[2] - mn) / (mx - mn)) * 100}`).join(' ');
+  const svg = `<polygon points="0,112 ${pp} 1000,112" fill="${R().color}33"/><polyline points="${pp}" fill="none" stroke="${R().color}" stroke-width="2" vector-effect="non-scaling-stroke"/>`;
   box.innerHTML = svg; $('prof-msg').style.display = 'none';
   profData = { c: m.c, xs: m.xs, tot };
   profData.scale = tot; profData.own = m.dist;
@@ -381,7 +413,14 @@ $('r-new').onclick = () => { addRoute(); if (!planning) $('plan').onclick(); };
 function renderLayers() {
   $('bases').innerHTML = BASES.map((b) => `<div class="row ${b.id === base ? 'sel' : ''}" data-b="${b.id}"><span data-i="map"></span><div>${b.label}</div></div>`).join('');
   $('overlays').innerHTML = OVERLAYS.map((o) => `<div class="row ${overlays[o.id] ? 'sel' : ''}" data-o="${o.id}"><span data-i="mountain"></span><div>${o.label}<small>${o.sub}</small></div></div>`).join('');
+  $('viewopts').innerHTML = [['markers', 'Distance markers', 'A number every few km'], ['arrows', 'Direction arrows', 'Along the route']].map(([k, l, sub]) => `<div class="row ${opts[k] ? 'sel' : ''}" data-v="${k}"><span data-i="route"></span><div>${l}<small>${sub}</small></div></div>`).join('');
   document.querySelectorAll('#lp [data-i]').forEach((e) => e.insertAdjacentHTML('afterbegin', `<svg class="i" viewBox="0 0 24 24">${ICONS[e.dataset.i]}</svg>`));
+  document.querySelectorAll('[data-v]').forEach((e) => (e.onclick = () => {
+    const k = e.dataset.v; opts[k] = !opts[k]; store.set('opts', opts);
+    if (k === 'arrows') ['route-arrows', 'others-arrows'].forEach((id) => map.getLayer(id) && map.setLayoutProperty(id, 'visibility', opts.arrows ? 'visible' : 'none'));
+    else drawMarkers();
+    renderLayers();
+  }));
   document.querySelectorAll('[data-b]').forEach((e) => (e.onclick = () => { base = e.dataset.b; store.set('base', base); map.setStyle(BASES.find((b) => b.id === base).style); renderLayers(); }));
   document.querySelectorAll('[data-o]').forEach((e) => (e.onclick = () => { overlays[e.dataset.o] = !overlays[e.dataset.o]; store.set('overlays', overlays); applyLayers(); renderLayers(); }));
 }
