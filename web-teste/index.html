@@ -21,8 +21,11 @@
 <div class="tabs"><button class="tab on" id="tab-routes" data-p="p-routes"><span data-i="route"></span>Routes</button><button class="tab" id="tab-projects" data-p="p-projects"><span data-i="users"></span>Projects</button></div>
 
 <div class="card panel show" id="p-routes">
-  <h3>Routes</h3>
-  <div class="row on" id="plan"><span data-i="route"></span><div>Plan a route<small>Tap the map to add points</small></div></div>
+  <h3>My routes</h3>
+  <div id="routes-list"></div>
+  <div class="row" id="r-new"><span data-i="route"></span><div>New route<small>Draw another one to compare</small></div></div>
+  <h3 id="sel-title">Route</h3>
+  <div class="row on" id="plan"><span data-i="route"></span><div><span id="plan-t">Plan route</span><small id="plan-s">Tap the map to add points</small></div></div>
   <div id="planner">
     <div class="pgrid">
       <div class="cell on" id="c-routing"><span data-i="route"></span><div>Routing<small id="routing-v">On</small></div></div>
@@ -38,9 +41,6 @@
     </div>
     <div class="fin" id="fin">Finish</div>
   </div>
-  <h3>My routes</h3>
-  <div id="routes-list"></div>
-  <div class="row" id="r-new"><span data-i="route"></span><div>New route<small>Draw another one to compare</small></div></div>
   <div class="row" id="r-open"><span data-i="folder-open"></span><div>Open<small>GPX file from this device</small></div></div>
   <div class="row" id="r-save"><span data-i="save"></span><div>Save<small>The selected route, as GPX</small></div></div>
 </div>

@@ -62,7 +62,7 @@ let base = store.get('base', isDark() ? 'fiord' : 'liberty');
 let overlays = store.get('overlays', { hillshade: false, hiking: false, cycling: false });
 let actIdx = Math.min(store.get('act', 0), ACTIVITIES.length - 1);
 let routingOn = true;
-let planning = true;
+let planning = false;
 let opts = Object.assign({ markers: true, arrows: true }, store.get('opts', {}));
 const COLORS = ['#FFDE00', '#00D1FF', '#FF3EA5', '#3DDC84', '#FF8A00', '#A78BFF'];
 // A route: anchors pts [lng, lat] and legs {c: [[lng,lat,z?], ...]} between anchor i and i+1
@@ -358,8 +358,19 @@ function showPanel(id) {
 document.querySelectorAll('.tab').forEach((t) => (t.onclick = () => showPanel(t.dataset.p)));
 $('b-menu').onclick = () => showPanel('p-menu');
 $('lay').onclick = () => $('lp').classList.toggle('show');
-$('plan').onclick = () => { planning = !planning; $('plan').classList.toggle('on', planning); $('planner').classList.toggle('hide', !planning); map.getCanvas().style.cursor = planning ? 'crosshair' : ''; };
-$('fin').onclick = () => { if (planning) $('plan').onclick(); };
+function setPlanning(on) {
+  planning = on;
+  $('plan').classList.toggle('on', planning); $('planner').classList.toggle('hide', !planning);
+  map.getCanvas().style.cursor = planning ? 'crosshair' : '';
+  planLabels();
+}
+function planLabels() {
+  $('plan-t').textContent = planning ? (pts.length ? 'Editing route' : 'Plan route') : pts.length ? 'Edit route' : 'Plan route';
+  $('plan-s').textContent = planning ? 'Tap the map to add points, drag a point to move it' : pts.length ? 'Add or move points' : 'Tap the map to add points';
+  $('sel-title').textContent = R().name + (R().author ? ' · by ' + R().author : '');
+}
+$('plan').onclick = () => setPlanning(!planning);
+$('fin').onclick = () => setPlanning(false);
 $('c-routing').onclick = () => {
   routingOn = !routingOn;
   $('c-routing').classList.toggle('on', routingOn); $('routing-v').textContent = routingOn ? 'On' : 'Straight line';
@@ -416,9 +427,11 @@ function addRoute(name) {
 function selectRoute(i) {
   active = i; pts = routes[i].pts; legs = routes[i].legs;
   if (pts.length > 1 && legs.length !== pts.length - 1) legs = routes[i].legs = pts.slice(1).map((p, k) => ({ c: [pts[k], p] }));
+  setPlanning(!routes[i].author && !pts.length);
   drawRoute();
 }
 function renderRoutes() {
+  planLabels();
   const box = $('routes-list');
   box.innerHTML = routes.map((r, i) => {
     const m = metrics(allCoords(r.legs));
@@ -431,10 +444,19 @@ function renderRoutes() {
     if (t && t.dataset.c !== undefined) { routes[i].color = COLORS[(COLORS.indexOf(routes[i].color) + 1) % COLORS.length]; drawRoute(); return; }
     if (t && t.dataset.v !== undefined) { routes[i].visible = !routes[i].visible; drawRoute(); return; }
     if (t && t.dataset.x !== undefined) { routes.splice(i, 1); if (!routes.length) routes.push(newRoute(1)); selectRoute(Math.min(active > i ? active - 1 : active, routes.length - 1)); return; }
-    if (i !== active) selectRoute(i);
+    if (i !== active) { selectRoute(i); return; }
+    if (ev.target.closest('.rn') && !routes[i].author) rename(e, i);
   }));
 }
-$('r-new').onclick = () => { addRoute(); if (!planning) $('plan').onclick(); };
+function rename(row, i) {
+  const rn = row.querySelector('.rn');
+  rn.innerHTML = `<input class="rname" value="${routes[i].name.replace(/"/g, '&quot;')}" maxlength="40">`;
+  const inp = rn.firstChild; inp.focus(); inp.select();
+  const done = () => { routes[i].name = inp.value.trim() || routes[i].name; drawRoute(); };
+  inp.onblur = done; inp.onkeydown = (e) => { if (e.key === 'Enter') inp.blur(); if (e.key === 'Escape') { inp.value = routes[i].name; inp.blur(); } };
+  inp.onclick = (e) => e.stopPropagation();
+}
+$('r-new').onclick = () => addRoute();
 
 /* projects: a shared space with the routes of several people (test mode: kept on this device) */
 let projects = store.get('projects', []);
@@ -534,7 +556,7 @@ $('file').onchange = async (e) => {
   if (c.length < 2) return toast('No track points found in this file');
   addRoute(f.name.replace(/\.gpx$/i, '') || undefined);
   pts = [c[0].slice(0, 2), c[c.length - 1].slice(0, 2)]; legs = [{ c }];
-  if (planning) $('plan').onclick();
+  setPlanning(false);
   drawRoute(); fitRoute(); showPanel('p-routes'); e.target.value = '';
 };
 $('r-save').onclick = () => {
@@ -548,4 +570,4 @@ $('r-save').onclick = () => {
 /* start */
 setActivity(); renderLayers(); renderRoutes(); renderProjects();
 if (innerWidth < 760) { document.querySelectorAll('.panel').forEach((p) => p.classList.remove('show')); document.querySelectorAll('.tab').forEach((t) => t.classList.remove('on')); }
-map.getCanvas().style.cursor = 'crosshair';
+setPlanning(!pts.length);

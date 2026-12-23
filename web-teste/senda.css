@@ -72,3 +72,5 @@ h3{margin:0;padding:12px 14px;font-weight:300;font-size:11px;letter-spacing:.08e
 .swatches .sw.on{outline:2px solid var(--fg);outline-offset:2px}
 .row input{flex:1;background:none;border:1px solid var(--line);color:var(--fg);font:inherit;padding:8px;min-width:0}
 .badge{font-size:10px;color:var(--m);padding:8px 14px;border-bottom:1px solid var(--soft)}
+
+.rname{width:100%;background:none;border:1px solid var(--on-y);color:inherit;font:inherit;padding:2px 4px}
