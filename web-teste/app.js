@@ -221,7 +221,7 @@ function drawRoute() {
   src.setData({ type: 'FeatureCollection', features: feats });
   map.getSource('others').setData({
     type: 'FeatureCollection',
-    features: routes.filter((r, i) => i !== active && r.visible && r.legs.length).map((r) => ({ type: 'Feature', properties: { c: r.color }, geometry: { type: 'LineString', coordinates: allCoords(r.legs) } })),
+    features: routes.map((r, i) => [r, i]).filter(([r, i]) => i !== active && r.visible && r.legs.length).map(([r, i]) => ({ type: 'Feature', properties: { c: r.color, i }, geometry: { type: 'LineString', coordinates: allCoords(r.legs) } })),
   });
   map.getSource('anchors').setData({
     type: 'FeatureCollection',
@@ -271,9 +271,17 @@ function recomputeAll() {
   legs.forEach((l, i) => computeLeg(l, pts[i], pts[i + 1]));
   drawRoute();
 }
+function routeAt(pt) {   // another visible route under the point (8 px around it)
+  if (!map.getLayer('others-line')) return -1;
+  const hit = map.queryRenderedFeatures([[pt.x - 8, pt.y - 8], [pt.x + 8, pt.y + 8]], { layers: ['others-line'] });
+  return hit.length ? hit[0].properties.i : -1;
+}
 map.on('click', (e) => {
-  if (dragged || !planning) return;
+  if (dragged) return;
   if (e.originalEvent.target.closest('.card')) return;
+  const other = routeAt(e.point);
+  if (other >= 0) { selectRoute(other); return; }   // tap another route: select it, the profile follows
+  if (!planning) return;
   addPoint([e.lngLat.lng, e.lngLat.lat]);
   if (innerWidth < 760 && $('p-routes').classList.contains('show')) showPanel('p-routes');
 });
@@ -308,6 +316,7 @@ const endDrag = () => {
 };
 map.on('mouseup', endDrag);
 map.on('touchend', endDrag);
+map.on('mousemove', (e) => { if (drag === null && !planning) map.getCanvas().style.cursor = routeAt(e.point) >= 0 ? 'pointer' : ''; });
 map.on('mouseenter', 'anchors', () => { map.getCanvas().style.cursor = 'grab'; });
 map.on('mouseleave', 'anchors', () => { map.getCanvas().style.cursor = ''; });
 map.on('contextmenu', 'anchors', (e) => { // right click deletes an anchor
