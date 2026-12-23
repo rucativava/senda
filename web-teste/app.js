@@ -275,7 +275,7 @@ map.on('click', (e) => {
   if (dragged || !planning) return;
   if (e.originalEvent.target.closest('.card')) return;
   addPoint([e.lngLat.lng, e.lngLat.lat]);
-  if (innerWidth < 760) { const p = $('p-routes'); if (p.classList.contains('show') && !p.classList.contains('collapsed')) setFold(p, 'p-routes', true, false); }
+  if (innerWidth < 760 && $('p-routes').classList.contains('show')) showPanel('p-routes');
 });
 
 /* drag an anchor */
@@ -429,7 +429,7 @@ function setFold(el, id, on, keep = true) {
   sizeUi(); syncChips();
 }
 document.querySelectorAll('.panel').forEach((p) => {
-  const h = p.querySelector('h3'); if (!h || p.id === 'p-menu') return;
+  const h = p.querySelector('h3'); if (!h || p.id === 'p-menu' || p.id === 'p-routes' || p.id === 'p-projects') return;
   h.classList.add('cap'); h.insertAdjacentHTML('beforeend', '<span class="tri">▼</span>'); makeChip(p, p.id);
   h.onclick = () => setFold(p, p.id, !p.classList.contains('collapsed'));
   if (folded[p.id]) setFold(p, p.id, true);
@@ -446,11 +446,12 @@ function toast(msg) { const t = $('toast'); t.textContent = msg; t.style.display
 function showPanel(id) {
   const open = $(id).classList.contains('show');
   document.querySelectorAll('.panel').forEach((p) => p.classList.remove('show'));
-  document.querySelectorAll('.tab').forEach((t) => t.classList.remove('on'));
-  if (!open) { $(id).classList.add('show'); const t = document.querySelector(`.tab[data-p=${id}]`); if (t) t.classList.add('on'); }
+  document.querySelectorAll('.tab').forEach((t) => { t.classList.remove('on'); const tri = t.querySelector('.tri'); if (tri) tri.textContent = '▲'; });
+  if (!open) { $(id).classList.add('show'); const t = document.querySelector(`.tab[data-p=${id}]`); if (t) { t.classList.add('on'); t.querySelector('.tri').textContent = '▼'; } }
+  if (id !== 'p-menu') store.set('tab', open ? '' : id);
   syncChips();
 }
-document.querySelectorAll('.tab').forEach((t) => (t.onclick = () => showPanel(t.dataset.p)));
+document.querySelectorAll('.tab').forEach((t) => { t.insertAdjacentHTML('beforeend', '<span class="tri">▲</span>'); t.onclick = () => showPanel(t.dataset.p); });
 $('b-menu').onclick = () => showPanel('p-menu');
 $('lay').onclick = () => $('lp').classList.toggle('show');
 function setPlanning(on) {
@@ -668,5 +669,7 @@ $('r-save').onclick = () => {
 
 /* start */
 setActivity(); renderLayers(); renderRoutes(); renderProjects();
-if (innerWidth < 760) { document.querySelectorAll('.panel').forEach((p) => p.classList.remove('show')); document.querySelectorAll('.tab').forEach((t) => t.classList.remove('on')); }
+document.querySelectorAll('.panel').forEach((p) => p.classList.remove('show'));
+document.querySelectorAll('.tab').forEach((t) => t.classList.remove('on'));
+{ const t = innerWidth < 760 ? '' : store.get('tab', 'p-routes'); if (t) showPanel(t); }
 setPlanning(!pts.length);

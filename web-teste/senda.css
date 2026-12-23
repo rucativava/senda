@@ -85,3 +85,7 @@ h3.cap,.bhead{display:flex;justify-content:space-between;align-items:center;curs
 .chip:active{background:var(--fg);color:var(--bg)}
 .chip-panel{left:16px;top:80px}.chip-bot{left:116px;bottom:16px}
 @media(max-width:760px){.chip-panel{left:8px;top:calc(max(8px,env(safe-area-inset-top)) + 100px)}.chip-bot{left:8px;bottom:8px}}
+
+.tab .tri{margin-left:6px;color:inherit}
+.panel#p-routes>h3:first-child,.panel#p-projects>h3:first-child{display:none}
+#sel-title{display:none}
