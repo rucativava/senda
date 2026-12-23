@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0A0B0E">
+<title>Senda Maps Web (teste)</title>
+<link rel="stylesheet" href="maplibre-gl.css">
+<link rel="stylesheet" href="senda.css">
+</head>
+<body>
+<div id="map"></div>
+
+<div class="card search">
+  <button class="bare" id="b-menu" aria-label="Menu" data-i="menu"></button>
+  <input id="q" placeholder="Search places or coordinates" autocomplete="off">
+  <button class="bare" id="b-search" aria-label="Search" data-i="search"></button>
+</div>
+<div class="card results" id="results"></div>
+
+<div class="tabs"><button class="tab on" id="tab-routes"><span data-i="route"></span>Routes</button></div>
+
+<div class="card panel show" id="p-routes">
+  <h3>Routes</h3>
+  <div class="row on" id="plan"><span data-i="route"></span><div>Plan a route<small>Tap the map to add points</small></div></div>
+  <div id="planner">
+    <div class="pgrid">
+      <div class="cell on" id="c-routing"><span data-i="route"></span><div>Routing<small id="routing-v">On</small></div></div>
+      <div class="cell" id="c-act"><span data-i="bike"></span><div>Activity<small id="act-v">Gravel bike</small></div></div>
+    </div>
+    <div class="pgrid g3">
+      <div class="cell" id="c-undo"><span data-i="undo-2"></span>Undo</div>
+      <div class="cell" id="c-rev"><span data-i="repeat"></span>Reverse</div>
+      <div class="cell" id="c-bts"><span data-i="locate-fixed"></span>Back to start</div>
+      <div class="cell" id="c-rnd"><span data-i="repeat"></span>Round trip</div>
+      <div class="cell" id="c-clr"><span data-i="trash-2"></span>Clear</div>
+      <div class="cell" id="c-fit"><span data-i="map"></span>Zoom to route</div>
+    </div>
+    <div class="fin" id="fin">Finish</div>
+  </div>
+  <div class="row" id="r-open"><span data-i="folder-open"></span><div>Open<small>GPX file from this device</small></div></div>
+  <div class="row" id="r-save"><span data-i="save"></span><div>Save<small>As GPX</small></div></div>
+</div>
+
+<div class="card panel" id="p-menu">
+  <h3>Senda Maps</h3>
+  <div class="row" id="m-reset"><span data-i="trash-2"></span><div>Forget saved route and view<small>Clears what this page remembers</small></div></div>
+  <div class="row noclick"><span data-i="info"></span><div>About<small>Map data © OpenStreetMap contributors. Routing by BRouter. Based on gpx.studio (MIT).</small></div></div>
+</div>
+
+<div class="card ctr">
+  <button class="ib" id="zi" aria-label="Zoom in" data-i="plus"></button>
+  <button class="ib" id="zo" aria-label="Zoom out" data-i="minus"></button>
+  <button class="ib" id="compass" aria-label="North" data-i="compass"></button>
+  <button class="ib" id="locate" aria-label="My location" data-i="locate-fixed"></button>
+</div>
+
+<button class="card layers" id="lay"><span data-i="layers"></span>Layers</button>
+<div class="card lp" id="lp">
+  <h3>Base map</h3><div id="bases"></div>
+  <h3>Overlays</h3><div id="overlays"></div>
+</div>
+
+<div class="card bottom" id="bot">
+  <div class="stats">
+    <div><b id="s-d">–</b><small>Distance</small></div>
+    <div><b id="s-u">–</b><small>Climb</small></div>
+    <div><b id="s-dn">–</b><small>Descent</small></div>
+    <div><b id="s-h">–</b><small>Highest</small></div>
+    <div><b id="s-t">–</b><small>Time</small></div>
+  </div>
+  <div class="prof" id="prof"><svg id="prof-svg" viewBox="0 0 1000 112" preserveAspectRatio="none"></svg><div id="prof-tip" class="tip"></div><div id="prof-msg" class="pmsg">Add two points to see the profile</div></div>
+</div>
+<div class="toast" id="toast"></div>
+<input type="file" id="file" accept=".gpx,application/gpx+xml,text/xml" hidden>
+<script src="maplibre-gl.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
