@@ -18,7 +18,7 @@
 </div>
 <div class="card results" id="results"></div>
 
-<div class="tabs"><button class="tab on" id="tab-routes"><span data-i="route"></span>Routes</button></div>
+<div class="tabs"><button class="tab on" id="tab-routes" data-p="p-routes"><span data-i="route"></span>Routes</button><button class="tab" id="tab-projects" data-p="p-projects"><span data-i="users"></span>Projects</button></div>
 
 <div class="card panel show" id="p-routes">
   <h3>Routes</h3>
@@ -45,8 +45,18 @@
   <div class="row" id="r-save"><span data-i="save"></span><div>Save<small>The selected route, as GPX</small></div></div>
 </div>
 
+<div class="card panel" id="p-projects">
+  <h3>Projects</h3>
+  <div class="badge">Test mode: projects are kept on this device until the server is connected.</div>
+  <div id="proj-list"></div>
+  <div id="proj-open" class="hide"></div>
+</div>
+
 <div class="card panel" id="p-menu">
   <h3>Senda Maps</h3>
+  <div class="row" id="m-theme"><span data-i="sun"></span><div>Theme<small id="theme-v">Auto</small></div></div>
+  <div class="row noclick"><span data-i="palette"></span><div>Colour<small>Active buttons and highlights</small></div></div>
+  <div class="swatches" id="accents"></div>
   <div class="row" id="m-reset"><span data-i="trash-2"></span><div>Forget saved route and view<small>Clears what this page remembers</small></div></div>
   <div class="row noclick"><span data-i="info"></span><div>About<small>Map data © OpenStreetMap contributors. Routing by BRouter. Based on gpx.studio (MIT).</small></div></div>
 </div>

@@ -1,5 +1,5 @@
 /* Senda Maps Web (test). Plain JavaScript on MapLibre GL; no build step. */
-const ICONS = {"menu": "<path d=\"M4 5h16\" />\n  <path d=\"M4 12h16\" />\n  <path d=\"M4 19h16\" />", "search": "<path d=\"m21 21-4.34-4.34\" />\n  <circle cx=\"11\" cy=\"11\" r=\"8\" />", "route": "<path d=\"M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15\" />\n  <circle cx=\"18\" cy=\"19\" r=\"3\" />\n  <circle cx=\"6\" cy=\"5\" r=\"3\" />", "download": "<path d=\"M12 15V3\" />\n  <path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" />\n  <path d=\"m7 10 5 5 5-5\" />", "layers": "<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\" />\n  <path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\" />\n  <path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\" />", "plus": "<path d=\"M5 12h14\" />\n  <path d=\"M12 5v14\" />", "minus": "<path d=\"M5 12h14\" />", "compass": "<circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z\" />", "locate-fixed": "<line x1=\"2\" x2=\"5\" y1=\"12\" y2=\"12\" />\n  <line x1=\"19\" x2=\"22\" y1=\"12\" y2=\"12\" />\n  <line x1=\"12\" x2=\"12\" y1=\"2\" y2=\"5\" />\n  <line x1=\"12\" x2=\"12\" y1=\"19\" y2=\"22\" />\n  <circle cx=\"12\" cy=\"12\" r=\"7\" />\n  <circle cx=\"12\" cy=\"12\" r=\"3\" />", "mountain": "<path d=\"M9.895 2.553a1 1 0 0 0-1.777-.021l-.061.135-6 17A1 1 0 0 0 3 21h18a1 1 0 0 0 .942-1.336l-5-14a1 1 0 0 0-1.717-.296l-1.208 1.993a1 1 0 0 1-1.752-.067z\" />", "map": "<path d=\"M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z\" />\n  <path d=\"M15 5.764v15\" />\n  <path d=\"M9 3.236v15\" />", "bike": "<path d=\"M12 17.5v-2.672a2 2 0 0 0-.586-1.414l-2.006-2.006a.5.5 0 0 1 .053-.754l3.116-2.337a.5.5 0 0 1 .716.123l1.113 1.67a2 2 0 0 0 1.664.89H17\" />\n  <circle cx=\"16\" cy=\"5\" r=\"1\" fill=\"currentColor\" />\n  <circle cx=\"18.5\" cy=\"17.5\" r=\"3.5\" />\n  <circle cx=\"5.5\" cy=\"17.5\" r=\"3.5\" />", "scissors": "<circle cx=\"6\" cy=\"6\" r=\"3\" />\n  <path d=\"M8.12 8.12 12 12\" />\n  <path d=\"M20 4 8.12 15.88\" />\n  <circle cx=\"6\" cy=\"18\" r=\"3\" />\n  <path d=\"M14.8 14.8 20 20\" />", "undo-2": "<path d=\"M9 14 4 9l5-5\" />\n  <path d=\"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11\" />", "x": "<path d=\"M18 6 6 18\" />\n  <path d=\"m6 6 12 12\" />", "trash-2": "<path d=\"M10 11v6\" />\n  <path d=\"M14 11v6\" />\n  <path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\" />\n  <path d=\"M3 6h18\" />\n  <path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\" />", "repeat": "<path d=\"m17 2 4 4-4 4\" />\n  <path d=\"M3 11v-1a4 4 0 0 1 4-4h14\" />\n  <path d=\"m7 22-4-4 4-4\" />\n  <path d=\"M21 13v1a4 4 0 0 1-4 4H3\" />", "folder-open": "<path d=\"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2\" />", "save": "<path d=\"M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z\" />\n  <path d=\"M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7\" />\n  <path d=\"M7 3v4a1 1 0 0 0 1 1h7\" />", "sliders-horizontal": "<path d=\"M10 5H3\" />\n  <path d=\"M12 19H3\" />\n  <path d=\"M14 3v4\" />\n  <path d=\"M16 17v4\" />\n  <path d=\"M21 12h-9\" />\n  <path d=\"M21 19h-5\" />\n  <path d=\"M21 5h-7\" />\n  <path d=\"M8 10v4\" />\n  <path d=\"M8 12H3\" />", "info": "<circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"M12 16v-4\" />\n  <path d=\"M12 8h.01\" />", "eye": "<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\" />\n  <circle cx=\"12\" cy=\"12\" r=\"3\" />", "eye-off": "<path d=\"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49\" />\n  <path d=\"M14.084 14.158a3 3 0 0 1-4.242-4.242\" />\n  <path d=\"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143\" />\n  <path d=\"m2 2 20 20\" />"};
+const ICONS = {"menu": "<path d=\"M4 5h16\" />\n  <path d=\"M4 12h16\" />\n  <path d=\"M4 19h16\" />", "search": "<path d=\"m21 21-4.34-4.34\" />\n  <circle cx=\"11\" cy=\"11\" r=\"8\" />", "route": "<path d=\"M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15\" />\n  <circle cx=\"18\" cy=\"19\" r=\"3\" />\n  <circle cx=\"6\" cy=\"5\" r=\"3\" />", "download": "<path d=\"M12 15V3\" />\n  <path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" />\n  <path d=\"m7 10 5 5 5-5\" />", "layers": "<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\" />\n  <path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\" />\n  <path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\" />", "plus": "<path d=\"M5 12h14\" />\n  <path d=\"M12 5v14\" />", "minus": "<path d=\"M5 12h14\" />", "compass": "<circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z\" />", "locate-fixed": "<line x1=\"2\" x2=\"5\" y1=\"12\" y2=\"12\" />\n  <line x1=\"19\" x2=\"22\" y1=\"12\" y2=\"12\" />\n  <line x1=\"12\" x2=\"12\" y1=\"2\" y2=\"5\" />\n  <line x1=\"12\" x2=\"12\" y1=\"19\" y2=\"22\" />\n  <circle cx=\"12\" cy=\"12\" r=\"7\" />\n  <circle cx=\"12\" cy=\"12\" r=\"3\" />", "mountain": "<path d=\"M9.895 2.553a1 1 0 0 0-1.777-.021l-.061.135-6 17A1 1 0 0 0 3 21h18a1 1 0 0 0 .942-1.336l-5-14a1 1 0 0 0-1.717-.296l-1.208 1.993a1 1 0 0 1-1.752-.067z\" />", "map": "<path d=\"M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z\" />\n  <path d=\"M15 5.764v15\" />\n  <path d=\"M9 3.236v15\" />", "bike": "<path d=\"M12 17.5v-2.672a2 2 0 0 0-.586-1.414l-2.006-2.006a.5.5 0 0 1 .053-.754l3.116-2.337a.5.5 0 0 1 .716.123l1.113 1.67a2 2 0 0 0 1.664.89H17\" />\n  <circle cx=\"16\" cy=\"5\" r=\"1\" fill=\"currentColor\" />\n  <circle cx=\"18.5\" cy=\"17.5\" r=\"3.5\" />\n  <circle cx=\"5.5\" cy=\"17.5\" r=\"3.5\" />", "scissors": "<circle cx=\"6\" cy=\"6\" r=\"3\" />\n  <path d=\"M8.12 8.12 12 12\" />\n  <path d=\"M20 4 8.12 15.88\" />\n  <circle cx=\"6\" cy=\"18\" r=\"3\" />\n  <path d=\"M14.8 14.8 20 20\" />", "undo-2": "<path d=\"M9 14 4 9l5-5\" />\n  <path d=\"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11\" />", "x": "<path d=\"M18 6 6 18\" />\n  <path d=\"m6 6 12 12\" />", "trash-2": "<path d=\"M10 11v6\" />\n  <path d=\"M14 11v6\" />\n  <path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\" />\n  <path d=\"M3 6h18\" />\n  <path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\" />", "repeat": "<path d=\"m17 2 4 4-4 4\" />\n  <path d=\"M3 11v-1a4 4 0 0 1 4-4h14\" />\n  <path d=\"m7 22-4-4 4-4\" />\n  <path d=\"M21 13v1a4 4 0 0 1-4 4H3\" />", "folder-open": "<path d=\"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2\" />", "save": "<path d=\"M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z\" />\n  <path d=\"M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7\" />\n  <path d=\"M7 3v4a1 1 0 0 0 1 1h7\" />", "sliders-horizontal": "<path d=\"M10 5H3\" />\n  <path d=\"M12 19H3\" />\n  <path d=\"M14 3v4\" />\n  <path d=\"M16 17v4\" />\n  <path d=\"M21 12h-9\" />\n  <path d=\"M21 19h-5\" />\n  <path d=\"M21 5h-7\" />\n  <path d=\"M8 10v4\" />\n  <path d=\"M8 12H3\" />", "info": "<circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"M12 16v-4\" />\n  <path d=\"M12 8h.01\" />", "eye": "<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\" />\n  <circle cx=\"12\" cy=\"12\" r=\"3\" />", "eye-off": "<path d=\"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49\" />\n  <path d=\"M14.084 14.158a3 3 0 0 1-4.242-4.242\" />\n  <path d=\"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143\" />\n  <path d=\"m2 2 20 20\" />", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" />\n  <path d=\"M16 3.128a4 4 0 0 1 0 7.744\" />\n  <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" />\n  <circle cx=\"9\" cy=\"7\" r=\"4\" />", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\" />\n  <path d=\"M12 2v2\" />\n  <path d=\"M12 20v2\" />\n  <path d=\"m4.93 4.93 1.41 1.41\" />\n  <path d=\"m17.66 17.66 1.41 1.41\" />\n  <path d=\"M2 12h2\" />\n  <path d=\"M20 12h2\" />\n  <path d=\"m6.34 17.66-1.41 1.41\" />\n  <path d=\"m19.07 4.93-1.41 1.41\" />", "palette": "<path d=\"M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z\" />\n  <circle cx=\"13.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\" />\n  <circle cx=\"17.5\" cy=\"10.5\" r=\".5\" fill=\"currentColor\" />\n  <circle cx=\"6.5\" cy=\"12.5\" r=\".5\" fill=\"currentColor\" />\n  <circle cx=\"8.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" />", "chevron-left": "<path d=\"m15 18-6-6 6-6\" />", "link": "<path d=\"m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13\" />\n  <path d=\"m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11\" />\n  <path d=\"m9 15 6-6\" />"};
 const BROUTER = 'https://brouter.de/brouter';
 const ACTIVITIES = [
   { key: 'gravel_bike', label: 'Gravel bike', profile: 'gravel', kmh: 18 },
@@ -35,8 +35,30 @@ const store = {
 };
 document.querySelectorAll('[data-i]').forEach((e) => e.insertAdjacentHTML('afterbegin', `<svg class="i" viewBox="0 0 24 24">${ICONS[e.dataset.i]}</svg>`));
 
+/* ---------- theme and colour ---------- */
+const ACCENTS = ['#FFDE00', '#00D1FF', '#FF3EA5', '#3DDC84', '#FF8A00', '#A78BFF'];
+let themePref = store.get('theme', 'auto');   // auto | light | dark
+let accent = store.get('accent', ACCENTS[0]);
+const dark = matchMedia('(prefers-color-scheme: dark)');
+const isDark = () => (themePref === 'auto' ? dark.matches : themePref === 'dark');
+function applyTheme() {
+  const root = document.documentElement;
+  root.dataset.theme = isDark() ? 'dark' : 'light';
+  root.style.setProperty('--y', accent);
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(accent.slice(i, i + 2), 16));
+  root.style.setProperty('--on-y', 0.299 * r + 0.587 * g + 0.114 * b > 150 ? '#0A0B0E' : '#fff');
+  const el = document.getElementById('theme-v'); if (el) el.textContent = { auto: 'Auto (follows the device)', light: 'Light', dark: 'Dark' }[themePref];
+  document.querySelector('meta[name=theme-color]').content = isDark() ? '#0A0B0E' : '#ffffff';
+}
+applyTheme();
+dark.addEventListener('change', () => { if (themePref === 'auto') { applyTheme(); syncBaseToTheme(); } });
+function syncBaseToTheme() {   // the OpenFreeMap light/dark pair follows the theme
+  const want = isDark() ? 'fiord' : 'liberty';
+  if ((base === 'liberty' || base === 'fiord') && base !== want) { base = want; store.set('base', base); map.setStyle(BASES.find((b) => b.id === base).style); renderLayers(); }
+}
+
 /* ---------- state ---------- */
-let base = store.get('base', 'liberty');
+let base = store.get('base', isDark() ? 'fiord' : 'liberty');
 let overlays = store.get('overlays', { hillshade: false, hiking: false, cycling: false });
 let actIdx = Math.min(store.get('act', 0), ACTIVITIES.length - 1);
 let routingOn = true;
@@ -330,10 +352,10 @@ function toast(msg) { const t = $('toast'); t.textContent = msg; t.style.display
 function showPanel(id) {
   const open = $(id).classList.contains('show');
   document.querySelectorAll('.panel').forEach((p) => p.classList.remove('show'));
-  $('tab-routes').classList.remove('on');
-  if (!open) { $(id).classList.add('show'); if (id === 'p-routes') $('tab-routes').classList.add('on'); }
+  document.querySelectorAll('.tab').forEach((t) => t.classList.remove('on'));
+  if (!open) { $(id).classList.add('show'); const t = document.querySelector(`.tab[data-p=${id}]`); if (t) t.classList.add('on'); }
 }
-$('tab-routes').onclick = () => showPanel('p-routes');
+document.querySelectorAll('.tab').forEach((t) => (t.onclick = () => showPanel(t.dataset.p)));
 $('b-menu').onclick = () => showPanel('p-menu');
 $('lay').onclick = () => $('lp').classList.toggle('show');
 $('plan').onclick = () => { planning = !planning; $('plan').classList.toggle('on', planning); $('planner').classList.toggle('hide', !planning); map.getCanvas().style.cursor = planning ? 'crosshair' : ''; };
@@ -368,13 +390,18 @@ $('locate').onclick = () => {
     map.flyTo({ center: ll, zoom: Math.max(map.getZoom(), 14) });
   }, () => toast('Could not get your location'), { enableHighAccuracy: true, timeout: 15000 });
 };
+$('m-theme').onclick = () => { themePref = { auto: 'light', light: 'dark', dark: 'auto' }[themePref]; store.set('theme', themePref); applyTheme(); syncBaseToTheme(); };
+$('accents').innerHTML = ACCENTS.map((c) => `<button class="sw round" data-a="${c}" style="background:${c}" aria-label="Colour ${c}"></button>`).join('');
+function markAccent() { document.querySelectorAll('[data-a]').forEach((e) => e.classList.toggle('on', e.dataset.a === accent)); }
+document.querySelectorAll('[data-a]').forEach((e) => (e.onclick = () => { accent = e.dataset.a; store.set('accent', accent); applyTheme(); markAccent(); }));
+markAccent();
 $('m-reset').onclick = () => { try { Object.keys(localStorage).filter((k) => k.startsWith('senda.')).forEach((k) => localStorage.removeItem(k)); } catch {} routes = [newRoute(1)]; selectRoute(0); toast('Forgotten'); };
 
 /* several routes: select, colour, show/hide, delete, compare */
 function saveRoutes() {
   const round = (c) => c.map((p) => p.map((v, k) => (k < 2 ? Math.round(v * 1e5) / 1e5 : Math.round(v))));
-  const data = routes.map((r) => ({ name: r.name, color: r.color, visible: r.visible, pts: r.pts, legs: r.legs.map((l) => round(l.c)) }));
-  store.set('active', active);
+  const data = routes.filter((r) => !r.project).map((r) => ({ name: r.name, color: r.color, visible: r.visible, pts: r.pts, legs: r.legs.map((l) => round(l.c)) }));
+  store.set('active', Math.max(0, routes.filter((r) => !r.project).indexOf(R())));
   store.set('routes', data);
 }
 function addRoute(name) {
@@ -396,7 +423,7 @@ function renderRoutes() {
   box.innerHTML = routes.map((r, i) => {
     const m = metrics(allCoords(r.legs));
     const info = m ? `${fmt(m.dist / 1000, 1)} km${m.hasZ ? ` · +${fmt(m.up)} m · ${time(m.hours)}` : ''}` : 'Empty';
-    return `<div class="row rr ${i === active ? 'sel' : ''}" data-r="${i}"><button class="sw" data-c="${i}" style="background:${r.color}" aria-label="Colour"></button><div class="rn">${r.name}<small>${info}</small></div><button class="bare" data-v="${i}" aria-label="Show or hide"><svg class="i" viewBox="0 0 24 24" style="opacity:${r.visible ? 1 : .35}">${ICONS[r.visible ? 'eye' : 'eye-off']}</svg></button><button class="bare" data-x="${i}" aria-label="Delete"><svg class="i" viewBox="0 0 24 24">${ICONS['x']}</svg></button></div>`;
+    return `<div class="row rr ${i === active ? 'sel' : ''}" data-r="${i}"><button class="sw" data-c="${i}" style="background:${r.color}" aria-label="Colour"></button><div class="rn">${r.name}<small>${r.author ? 'by ' + r.author + ' · ' : ''}${info}</small></div><button class="bare" data-v="${i}" aria-label="Show or hide"><svg class="i" viewBox="0 0 24 24" style="opacity:${r.visible ? 1 : .35}">${ICONS[r.visible ? 'eye' : 'eye-off']}</svg></button><button class="bare" data-x="${i}" aria-label="Delete"><svg class="i" viewBox="0 0 24 24">${ICONS['x']}</svg></button></div>`;
   }).join('');
   box.querySelectorAll('[data-r]').forEach((e) => (e.onclick = (ev) => {
     const t = ev.target.closest('button');
@@ -408,6 +435,59 @@ function renderRoutes() {
   }));
 }
 $('r-new').onclick = () => { addRoute(); if (!planning) $('plan').onclick(); };
+
+/* projects: a shared space with the routes of several people (test mode: kept on this device) */
+let projects = store.get('projects', []);
+let openProject = null;
+const myName = () => store.get('me', 'Me');
+const saveProjects = () => store.set('projects', projects);
+function renderProjects() {
+  const list = $('proj-list'), one = $('proj-open');
+  if (openProject === null) {
+    one.classList.add('hide'); list.classList.remove('hide');
+    list.innerHTML = projects.map((p, i) => `<div class="row" data-p="${i}"><span data-i="users"></span><div>${p.name}<small>${p.routes.length} route${p.routes.length === 1 ? '' : 's'}</small></div></div>`).join('') +
+      `<div class="row" id="p-new"><span data-i="route"></span><div>New project<small>A space to plan routes with friends</small></div></div>
+       <div class="row hide" id="p-new-box"><input id="p-name" placeholder="Project name"><button class="tab" id="p-create" style="height:36px">Create</button></div>`;
+    list.querySelectorAll('[data-i]').forEach((e) => e.insertAdjacentHTML('afterbegin', `<svg class="i" viewBox="0 0 24 24">${ICONS[e.dataset.i]}</svg>`));
+    list.querySelectorAll('[data-p]').forEach((e) => (e.onclick = () => enterProject(+e.dataset.p)));
+    $('p-new').onclick = () => { $('p-new-box').classList.toggle('hide'); $('p-name').focus(); };
+    $('p-create').onclick = () => {
+      const name = $('p-name').value.trim() || 'New project';
+      projects.push({ id: Math.random().toString(36).slice(2, 10), name, routes: [] }); saveProjects(); enterProject(projects.length - 1);
+    };
+    return;
+  }
+  const p = projects[openProject];
+  list.classList.add('hide'); one.classList.remove('hide');
+  const link = `${location.origin}${location.pathname}?espaco=${p.id}`;
+  one.innerHTML = `<div class="row" id="p-back"><span data-i="chevron-left"></span><div>${p.name}<small>Back to all projects</small></div></div>
+    <div class="row" id="p-add"><span data-i="route"></span><div>Add my route here<small>The selected route: ${R().name}</small></div></div>
+    <div class="row" id="p-copy"><span data-i="link"></span><div>Copy link<small>Send it to friends so they add theirs</small></div></div>
+    <h3>Routes in this project</h3>` +
+    (p.routes.length ? p.routes.map((r, i) => `<div class="row" data-d="${i}"><span class="sw" style="background:${r.color}"></span><div>${r.name}<small>by ${r.author}</small></div>${r.author === myName() ? `<svg class="i" viewBox="0 0 24 24">${ICONS['x']}</svg>` : ''}</div>`).join('') : '<div class="badge">No routes yet</div>') +
+    `<div class="row" id="p-del"><span data-i="trash-2"></span><div>Delete project</div></div>`;
+  one.querySelectorAll('[data-i]').forEach((e) => e.insertAdjacentHTML('afterbegin', `<svg class="i" viewBox="0 0 24 24">${ICONS[e.dataset.i]}</svg>`));
+  $('p-back').onclick = leaveProject;
+  $('p-add').onclick = () => {
+    const r = R(); if (!r.legs.length) return toast('Draw or open a route first');
+    p.routes.push({ name: r.name, author: myName(), color: r.color, pts: r.pts, legs: r.legs.map((l) => l.c) }); saveProjects(); enterProject(openProject);
+  };
+  $('p-copy').onclick = async () => { try { await navigator.clipboard.writeText(link); toast('Link copied'); } catch { toast(link); } };
+  $('p-del').onclick = () => { leaveProject(); projects.splice(projects.indexOf(p), 1); saveProjects(); renderProjects(); };
+  one.querySelectorAll('[data-d]').forEach((e) => (e.onclick = (ev) => {
+    if (!ev.target.closest('svg')) return;
+    p.routes.splice(+e.dataset.d, 1); saveProjects(); enterProject(openProject);
+  }));
+}
+function projectRoutesOnMap(on) {
+  const cur = R();
+  routes = routes.filter((r) => !r.project);
+  if (on) projects[openProject].routes.filter((r) => r.author !== myName()).forEach((r) => routes.push({ id: Math.random(), name: r.name, color: r.color, visible: true, project: true, author: r.author, pts: r.pts, legs: r.legs.map((c) => ({ c })) }));
+  active = Math.max(0, routes.indexOf(cur)); pts = routes[active].pts; legs = routes[active].legs;
+  drawRoute();
+}
+function enterProject(i) { openProject = i; projectRoutesOnMap(true); renderProjects(); }
+function leaveProject() { openProject = null; projectRoutesOnMap(false); renderProjects(); }
 
 /* layers panel */
 function renderLayers() {
@@ -466,6 +546,6 @@ $('r-save').onclick = () => {
 };
 
 /* start */
-setActivity(); renderLayers(); renderRoutes();
-if (innerWidth < 760) { document.querySelectorAll('.panel').forEach((p) => p.classList.remove('show')); $('tab-routes').classList.remove('on'); }
+setActivity(); renderLayers(); renderRoutes(); renderProjects();
+if (innerWidth < 760) { document.querySelectorAll('.panel').forEach((p) => p.classList.remove('show')); document.querySelectorAll('.tab').forEach((t) => t.classList.remove('on')); }
 map.getCanvas().style.cursor = 'crosshair';
