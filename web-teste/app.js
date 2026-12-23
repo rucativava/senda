@@ -57,13 +57,52 @@ function syncBaseToTheme() {   // the OpenFreeMap light/dark pair follows the th
   if ((base === 'liberty' || base === 'fiord') && base !== want) { base = want; store.set('base', base); map.setStyle(BASES.find((b) => b.id === base).style); renderLayers(); }
 }
 
+/* ---------- slope colours (same as gpx-works and the app) ---------- */
+const SLOPE_STOPS = [[18, 0x3b1f0e], [15, 0x8b0000], [8, 0xff0000], [7.5, 0xff8000], [3, 0xffb000], [0, 0xffff00], [-1, 0x00ffff], [-5, 0x00d0ff], [-10, 0x00a0ff], [-15, 0x0060ff], [-20, 0x0030ff], [-25, 0x0000ff]];
+function slopeColor(sl) {
+  if (!Number.isFinite(sl)) sl = 0;
+  if (sl <= 0 && sl >= -1) return '#00d000';
+  const st = SLOPE_STOPS;
+  const hex = (n) => '#' + n.toString(16).padStart(6, '0');
+  if (sl >= st[0][0]) return hex(st[0][1]);
+  if (sl <= st[st.length - 1][0]) return hex(st[st.length - 1][1]);
+  const i = st.findIndex(([v]) => sl >= v);
+  const [hi, hc] = st[i - 1], [lo, lc] = st[i];
+  const t = (sl - lo) / (hi - lo);
+  const ch = (col, k) => (col >> (16 - 8 * k)) & 255;
+  return 'rgb(' + [0, 1, 2].map((k) => Math.round(ch(lc, k) + (ch(hc, k) - ch(lc, k)) * t)).join(',') + ')';
+}
+/* Ramer-Douglas-Peucker on (distance, elevation); returns the slope (%) between the points kept */
+function slopeSegments(xs, z, tol) {
+  const n = xs.length; if (n < 2) return [];
+  const keep = new Set([0, n - 1]); const stack = [[0, n - 1]];
+  while (stack.length) {
+    const [a, b] = stack.pop();
+    const dx = xs[b] - xs[a], dy = z[b] - z[a], norm = Math.hypot(dx, dy);
+    let far = -1, max = tol;
+    for (let i = a + 1; i < b; i++) {
+      const d = norm > 0 ? Math.abs(dy * (xs[i] - xs[a]) - dx * (z[i] - z[a])) / norm : Math.hypot(xs[i] - xs[a], z[i] - z[a]);
+      if (d > max) { max = d; far = i; }
+    }
+    if (far >= 0) { keep.add(far); stack.push([a, far], [far, b]); }
+  }
+  const k = [...keep].sort((p, q) => p - q);
+  const out = [];
+  for (let j = 0; j + 1 < k.length; j++) {
+    const a = k[j], b = k[j + 1], d = xs[b] - xs[a];
+    out.push({ a, b, slope: d > 0 ? ((z[b] - z[a]) / d) * 100 : 0 });
+  }
+  return out;
+}
+const SLOPE_TOLS = [5, 10, 20, 40];
+
 /* ---------- state ---------- */
 let base = store.get('base', isDark() ? 'fiord' : 'liberty');
 let overlays = store.get('overlays', { hillshade: false, hiking: false, cycling: false });
 let actIdx = Math.min(store.get('act', 0), ACTIVITIES.length - 1);
 let routingOn = true;
 let planning = false;
-let opts = Object.assign({ markers: true, arrows: true }, store.get('opts', {}));
+let opts = Object.assign({ markers: true, arrows: true, slope: true, tol: 10 }, store.get('opts', {}));
 const COLORS = ['#FFDE00', '#00D1FF', '#FF3EA5', '#3DDC84', '#FF8A00', '#A78BFF'];
 // A route: anchors pts [lng, lat] and legs {c: [[lng,lat,z?], ...]} between anchor i and i+1
 const newRoute = (n) => ({ id: Date.now() + Math.random(), name: 'Route ' + n, color: COLORS[(n - 1) % COLORS.length], visible: true, pts: [], legs: [] });
@@ -172,7 +211,14 @@ function drawRoute() {
   const coords = allCoords();
   const col = R().color;
   R().pts = pts; R().legs = legs;
-  src.setData({ type: 'FeatureCollection', features: coords.length > 1 && R().visible ? [{ type: 'Feature', properties: { c: col }, geometry: { type: 'LineString', coordinates: coords } }] : [] });
+  const M = metrics(coords);
+  let feats = [];
+  if (coords.length > 1 && R().visible) {
+    if (opts.slope && M && M.hasZ) {
+      feats = slopeSegments(M.xs, coords.map((p) => p[2]), opts.tol).map((g) => ({ type: 'Feature', properties: { c: slopeColor(g.slope) }, geometry: { type: 'LineString', coordinates: coords.slice(g.a, g.b + 1) } }));
+    } else feats = [{ type: 'Feature', properties: { c: col }, geometry: { type: 'LineString', coordinates: coords } }];
+  }
+  src.setData({ type: 'FeatureCollection', features: feats });
   map.getSource('others').setData({
     type: 'FeatureCollection',
     features: routes.filter((r, i) => i !== active && r.visible && r.legs.length).map((r) => ({ type: 'Feature', properties: { c: r.color }, geometry: { type: 'LineString', coordinates: allCoords(r.legs) } })),
@@ -181,7 +227,7 @@ function drawRoute() {
     type: 'FeatureCollection',
     features: pts.map((p, i) => ({ type: 'Feature', properties: { i, c: col, end: i === 0 || i === pts.length - 1, last: i === pts.length - 1 && i > 0 }, geometry: { type: 'Point', coordinates: p } })),
   });
-  updateStats();
+  updateStats(M);
   renderRoutes();
   saveRoutes();
   drawMarkers();
@@ -280,7 +326,7 @@ const hav = (a, b) => {
   return 2 * EARTH * Math.asin(Math.sqrt(h));
 };
 const fmt = (n, d = 0) => n.toFixed(d).replace('.', ',');
-let profData = null;
+let profData = null, profSegs = [];
 /* distance, climb, descent and highest point of a list of coordinates [lng, lat, z?] */
 function metrics(c) {
   if (c.length < 2) return null;
@@ -297,8 +343,7 @@ function metrics(c) {
   m.hours = dist / 1000 / ACTIVITIES[actIdx].kmh + m.up / 600;
   return m;
 }
-function updateStats() {
-  const m = metrics(allCoords());
+function updateStats(m = metrics(allCoords())) {
   const box = $('prof-svg');
   if (!m) {
     ['d', 'u', 'dn', 'h', 't'].forEach((k) => ($('s-' + k).textContent = '–'));
@@ -320,8 +365,21 @@ function updateStats() {
   const tot = m.dist || 1;
   const zs = m.c.map((p) => p[2]);
   const mn = Math.min(...zs) - 10, mx = Math.max(...zs) + 10;
-  const pp = m.c.map((p, k) => `${(m.xs[k] / tot) * 1000},${108 - ((p[2] - mn) / (mx - mn)) * 100}`).join(' ');
-  const svg = `<polygon points="0,112 ${pp} 1000,112" fill="${R().color}33"/><polyline points="${pp}" fill="none" stroke="${R().color}" stroke-width="2" vector-effect="non-scaling-stroke"/>`;
+  const pt = (k) => `${(m.xs[k] / tot) * 1000},${108 - ((m.c[k][2] - mn) / (mx - mn)) * 100}`;
+  let svg = '';
+  if (opts.slope) {
+    profSegs = slopeSegments(m.xs, zs, opts.tol);
+    profSegs.forEach((g) => {
+      const idx = []; for (let k = g.a; k <= g.b; k++) idx.push(k);
+      const line = idx.map(pt).join(' ');
+      const col = slopeColor(g.slope);
+      svg += `<polygon points="${(m.xs[g.a] / tot) * 1000},112 ${line} ${(m.xs[g.b] / tot) * 1000},112" fill="${col}" fill-opacity=".45"/><polyline points="${line}" fill="none" stroke="${col}" stroke-width="2" vector-effect="non-scaling-stroke"/>`;
+    });
+  } else {
+    profSegs = [];
+    const pp = m.c.map((p, k) => pt(k)).join(' ');
+    svg = `<polygon points="0,112 ${pp} 1000,112" fill="${R().color}33"/><polyline points="${pp}" fill="none" stroke="${R().color}" stroke-width="2" vector-effect="non-scaling-stroke"/>`;
+  }
   box.innerHTML = svg; $('prof-msg').style.display = 'none';
   profData = { c: m.c, xs: m.xs, tot };
   profData.scale = tot; profData.own = m.dist;
@@ -339,7 +397,8 @@ function profMove(ev) {
   profMarker.setLngLat([p[0], p[1]]).addTo(map);
   const tip = $('prof-tip');
   tip.style.display = 'block'; tip.style.left = Math.min(r.width - 90, Math.max(0, t * r.width)) + 'px';
-  tip.textContent = `${fmt(d / 1000, 1)} km · ${fmt(p[2])} m`;
+  const sg = profSegs.find((g) => g.a <= i && i <= g.b);
+  tip.textContent = `${fmt(d / 1000, 1)} km · ${fmt(p[2])} m` + (sg ? ` · ${fmt(sg.slope, 1)} %` : '');
 }
 function profLeave() { if (profMarker) profMarker.remove(); $('prof-tip').style.display = 'none'; }
 profEl.addEventListener('mousemove', profMove);
@@ -350,22 +409,35 @@ profEl.addEventListener('touchend', profLeave);
 
 /* ---------- collapsible panels (the ▲ / ▼ triangles of the app) ---------- */
 let folded = store.get('folded', {});
+const CHIP_ICON = { 'p-routes': 'route', 'p-projects': 'users', bot: 'mountain' };
+function makeChip(el, id) {
+  const b = document.createElement('button');
+  b.className = 'card chip ' + (id === 'bot' ? 'chip-bot' : 'chip-panel'); b.dataset.for = id; b.setAttribute('aria-label', 'Open');
+  b.innerHTML = `<svg class="i" viewBox="0 0 24 24">${ICONS[CHIP_ICON[id]]}</svg>`;
+  b.onclick = () => setFold(el, id, false);
+  document.body.appendChild(b);
+}
+function syncChips() {
+  document.querySelectorAll('.chip').forEach((b) => {
+    const el = b.dataset.for === 'bot' ? $('bot') : $(b.dataset.for);
+    b.style.display = el.classList.contains('collapsed') && (b.dataset.for === 'bot' || el.classList.contains('show')) ? 'flex' : 'none';
+  });
+}
 function setFold(el, id, on, keep = true) {
   el.classList.toggle('collapsed', on);
-  const t = el.querySelector(':scope > .cap .tri, :scope > .bhead .tri'); if (t) t.textContent = on ? '▲' : '▼';
   if (keep) { folded[id] = on; store.set('folded', folded); }
-  sizeUi();
+  sizeUi(); syncChips();
 }
 document.querySelectorAll('.panel').forEach((p) => {
   const h = p.querySelector('h3'); if (!h || p.id === 'p-menu') return;
-  h.classList.add('cap'); h.insertAdjacentHTML('beforeend', '<span class="tri">▼</span>');
+  h.classList.add('cap'); h.insertAdjacentHTML('beforeend', '<span class="tri">▼</span>'); makeChip(p, p.id);
   h.onclick = () => setFold(p, p.id, !p.classList.contains('collapsed'));
   if (folded[p.id]) setFold(p, p.id, true);
 });
-$('bhead').insertAdjacentHTML('beforeend', '<span class="tri">▼</span>');
+$('bhead').insertAdjacentHTML('beforeend', '<span class="tri">▼</span>'); makeChip($('bot'), 'bot');
 $('bhead').onclick = () => setFold($('bot'), 'bot', !$('bot').classList.contains('collapsed'));
 if (folded.bot) setFold($('bot'), 'bot', true);
-function sizeUi() { document.documentElement.style.setProperty('--bh', $('bot').offsetHeight + 'px'); }
+function sizeUi() { document.documentElement.style.setProperty('--bh', ($('bot').classList.contains('collapsed') ? 44 : $('bot').offsetHeight) + 'px'); }
 new ResizeObserver(sizeUi).observe($('bot'));
 sizeUi();
 
@@ -376,6 +448,7 @@ function showPanel(id) {
   document.querySelectorAll('.panel').forEach((p) => p.classList.remove('show'));
   document.querySelectorAll('.tab').forEach((t) => t.classList.remove('on'));
   if (!open) { $(id).classList.add('show'); const t = document.querySelector(`.tab[data-p=${id}]`); if (t) t.classList.add('on'); }
+  syncChips();
 }
 document.querySelectorAll('.tab').forEach((t) => (t.onclick = () => showPanel(t.dataset.p)));
 $('b-menu').onclick = () => showPanel('p-menu');
@@ -538,11 +611,14 @@ function leaveProject() { openProject = null; projectRoutesOnMap(false); renderP
 function renderLayers() {
   $('bases').innerHTML = BASES.map((b) => `<div class="row ${b.id === base ? 'sel' : ''}" data-b="${b.id}"><span data-i="map"></span><div>${b.label}</div></div>`).join('');
   $('overlays').innerHTML = OVERLAYS.map((o) => `<div class="row ${overlays[o.id] ? 'sel' : ''}" data-o="${o.id}"><span data-i="mountain"></span><div>${o.label}<small>${o.sub}</small></div></div>`).join('');
-  $('viewopts').innerHTML = [['markers', 'Distance markers', 'A number every few km'], ['arrows', 'Direction arrows', 'Along the route']].map(([k, l, sub]) => `<div class="row ${opts[k] ? 'sel' : ''}" data-v="${k}"><span data-i="route"></span><div>${l}<small>${sub}</small></div></div>`).join('');
-  document.querySelectorAll('#lp [data-i]').forEach((e) => e.insertAdjacentHTML('afterbegin', `<svg class="i" viewBox="0 0 24 24">${ICONS[e.dataset.i]}</svg>`));
+  $('viewopts').innerHTML = [['markers', 'Distance markers', 'A number every few km'], ['arrows', 'Direction arrows', 'Along the route'], ['slope', 'Slope colours', 'On the route and the profile']].map(([k, l, sub]) => `<div class="row ${opts[k] ? 'sel' : ''}" data-v="${k}"><span data-i="route"></span><div>${l}<small>${sub}</small></div></div>`).join('');
+  document.querySelectorAll('#lp [data-i]').forEach((e) => !e.querySelector(':scope > svg') && e.insertAdjacentHTML('afterbegin', `<svg class="i" viewBox="0 0 24 24">${ICONS[e.dataset.i]}</svg>`));
+  $('tolrow').onclick = () => { opts.tol = SLOPE_TOLS[(SLOPE_TOLS.indexOf(opts.tol) + 1) % SLOPE_TOLS.length]; store.set('opts', opts); drawRoute(); renderLayers(); };
+  $('tolv').textContent = opts.tol + ' m';
   document.querySelectorAll('[data-v]').forEach((e) => (e.onclick = () => {
     const k = e.dataset.v; opts[k] = !opts[k]; store.set('opts', opts);
-    if (k === 'arrows') ['route-arrows', 'others-arrows'].forEach((id) => map.getLayer(id) && map.setLayoutProperty(id, 'visibility', opts.arrows ? 'visible' : 'none'));
+    if (k === 'slope') drawRoute();
+    else if (k === 'arrows') ['route-arrows', 'others-arrows'].forEach((id) => map.getLayer(id) && map.setLayoutProperty(id, 'visibility', opts.arrows ? 'visible' : 'none'));
     else drawMarkers();
     renderLayers();
   }));
