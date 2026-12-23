@@ -229,6 +229,7 @@ map.on('click', (e) => {
   if (dragged || !planning) return;
   if (e.originalEvent.target.closest('.card')) return;
   addPoint([e.lngLat.lng, e.lngLat.lat]);
+  if (innerWidth < 760) { const p = $('p-routes'); if (p.classList.contains('show') && !p.classList.contains('collapsed')) setFold(p, 'p-routes', true, false); }
 });
 
 /* drag an anchor */
@@ -347,6 +348,27 @@ profEl.addEventListener('touchstart', profMove, { passive: true });
 profEl.addEventListener('mouseleave', profLeave);
 profEl.addEventListener('touchend', profLeave);
 
+/* ---------- collapsible panels (the ▲ / ▼ triangles of the app) ---------- */
+let folded = store.get('folded', {});
+function setFold(el, id, on, keep = true) {
+  el.classList.toggle('collapsed', on);
+  const t = el.querySelector(':scope > .cap .tri, :scope > .bhead .tri'); if (t) t.textContent = on ? '▲' : '▼';
+  if (keep) { folded[id] = on; store.set('folded', folded); }
+  sizeUi();
+}
+document.querySelectorAll('.panel').forEach((p) => {
+  const h = p.querySelector('h3'); if (!h || p.id === 'p-menu') return;
+  h.classList.add('cap'); h.insertAdjacentHTML('beforeend', '<span class="tri">▼</span>');
+  h.onclick = () => setFold(p, p.id, !p.classList.contains('collapsed'));
+  if (folded[p.id]) setFold(p, p.id, true);
+});
+$('bhead').insertAdjacentHTML('beforeend', '<span class="tri">▼</span>');
+$('bhead').onclick = () => setFold($('bot'), 'bot', !$('bot').classList.contains('collapsed'));
+if (folded.bot) setFold($('bot'), 'bot', true);
+function sizeUi() { document.documentElement.style.setProperty('--bh', $('bot').offsetHeight + 'px'); }
+new ResizeObserver(sizeUi).observe($('bot'));
+sizeUi();
+
 /* ---------- UI ---------- */
 function toast(msg) { const t = $('toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => (t.style.display = 'none'), 3500); }
 function showPanel(id) {
@@ -367,7 +389,8 @@ function setPlanning(on) {
 function planLabels() {
   $('plan-t').textContent = planning ? (pts.length ? 'Editing route' : 'Plan route') : pts.length ? 'Edit route' : 'Plan route';
   $('plan-s').textContent = planning ? 'Tap the map to add points, drag a point to move it' : pts.length ? 'Add or move points' : 'Tap the map to add points';
-  $('sel-title').textContent = R().name + (R().author ? ' · by ' + R().author : '');
+  $('sel-title').firstChild.textContent = R().name + (R().author ? ' · by ' + R().author : '');
+  $('bhead-t').textContent = R().name;
 }
 $('plan').onclick = () => setPlanning(!planning);
 $('fin').onclick = () => setPlanning(false);
