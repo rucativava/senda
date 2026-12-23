@@ -58,3 +58,8 @@ h3{margin:0;padding:12px 14px;font-weight:300;font-size:11px;letter-spacing:.08e
  .stats b{font-size:15px}.stats div{padding:8px}.stats div:nth-child(n+4){display:none}
  .toast{bottom:190px}
 }
+
+.rr{gap:10px}.rr .rn{flex:1;min-width:0}.rr .rn small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sw{width:22px;height:22px;border:1px solid #fff;padding:0;cursor:pointer;flex:none}
+.rr.sel .sw{border-color:#0A0B0E}.rr.sel .bare{color:var(--bg)}
+.rr .bare{padding:6px}

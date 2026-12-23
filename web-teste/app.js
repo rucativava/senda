@@ -1,5 +1,5 @@
 /* Senda Maps Web (test). Plain JavaScript on MapLibre GL; no build step. */
-const ICONS = {"menu": "<path d=\"M4 5h16\" />\n  <path d=\"M4 12h16\" />\n  <path d=\"M4 19h16\" />", "search": "<path d=\"m21 21-4.34-4.34\" />\n  <circle cx=\"11\" cy=\"11\" r=\"8\" />", "route": "<path d=\"M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15\" />\n  <circle cx=\"18\" cy=\"19\" r=\"3\" />\n  <circle cx=\"6\" cy=\"5\" r=\"3\" />", "download": "<path d=\"M12 15V3\" />\n  <path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" />\n  <path d=\"m7 10 5 5 5-5\" />", "layers": "<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\" />\n  <path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\" />\n  <path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\" />", "plus": "<path d=\"M5 12h14\" />\n  <path d=\"M12 5v14\" />", "minus": "<path d=\"M5 12h14\" />", "compass": "<circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z\" />", "locate-fixed": "<line x1=\"2\" x2=\"5\" y1=\"12\" y2=\"12\" />\n  <line x1=\"19\" x2=\"22\" y1=\"12\" y2=\"12\" />\n  <line x1=\"12\" x2=\"12\" y1=\"2\" y2=\"5\" />\n  <line x1=\"12\" x2=\"12\" y1=\"19\" y2=\"22\" />\n  <circle cx=\"12\" cy=\"12\" r=\"7\" />\n  <circle cx=\"12\" cy=\"12\" r=\"3\" />", "mountain": "<path d=\"M9.895 2.553a1 1 0 0 0-1.777-.021l-.061.135-6 17A1 1 0 0 0 3 21h18a1 1 0 0 0 .942-1.336l-5-14a1 1 0 0 0-1.717-.296l-1.208 1.993a1 1 0 0 1-1.752-.067z\" />", "map": "<path d=\"M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z\" />\n  <path d=\"M15 5.764v15\" />\n  <path d=\"M9 3.236v15\" />", "bike": "<path d=\"M12 17.5v-2.672a2 2 0 0 0-.586-1.414l-2.006-2.006a.5.5 0 0 1 .053-.754l3.116-2.337a.5.5 0 0 1 .716.123l1.113 1.67a2 2 0 0 0 1.664.89H17\" />\n  <circle cx=\"16\" cy=\"5\" r=\"1\" fill=\"currentColor\" />\n  <circle cx=\"18.5\" cy=\"17.5\" r=\"3.5\" />\n  <circle cx=\"5.5\" cy=\"17.5\" r=\"3.5\" />", "scissors": "<circle cx=\"6\" cy=\"6\" r=\"3\" />\n  <path d=\"M8.12 8.12 12 12\" />\n  <path d=\"M20 4 8.12 15.88\" />\n  <circle cx=\"6\" cy=\"18\" r=\"3\" />\n  <path d=\"M14.8 14.8 20 20\" />", "undo-2": "<path d=\"M9 14 4 9l5-5\" />\n  <path d=\"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11\" />", "x": "<path d=\"M18 6 6 18\" />\n  <path d=\"m6 6 12 12\" />", "trash-2": "<path d=\"M10 11v6\" />\n  <path d=\"M14 11v6\" />\n  <path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\" />\n  <path d=\"M3 6h18\" />\n  <path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\" />", "repeat": "<path d=\"m17 2 4 4-4 4\" />\n  <path d=\"M3 11v-1a4 4 0 0 1 4-4h14\" />\n  <path d=\"m7 22-4-4 4-4\" />\n  <path d=\"M21 13v1a4 4 0 0 1-4 4H3\" />", "folder-open": "<path d=\"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2\" />", "save": "<path d=\"M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z\" />\n  <path d=\"M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7\" />\n  <path d=\"M7 3v4a1 1 0 0 0 1 1h7\" />", "sliders-horizontal": "<path d=\"M10 5H3\" />\n  <path d=\"M12 19H3\" />\n  <path d=\"M14 3v4\" />\n  <path d=\"M16 17v4\" />\n  <path d=\"M21 12h-9\" />\n  <path d=\"M21 19h-5\" />\n  <path d=\"M21 5h-7\" />\n  <path d=\"M8 10v4\" />\n  <path d=\"M8 12H3\" />", "info": "<circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"M12 16v-4\" />\n  <path d=\"M12 8h.01\" />"};
+const ICONS = {"menu": "<path d=\"M4 5h16\" />\n  <path d=\"M4 12h16\" />\n  <path d=\"M4 19h16\" />", "search": "<path d=\"m21 21-4.34-4.34\" />\n  <circle cx=\"11\" cy=\"11\" r=\"8\" />", "route": "<path d=\"M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15\" />\n  <circle cx=\"18\" cy=\"19\" r=\"3\" />\n  <circle cx=\"6\" cy=\"5\" r=\"3\" />", "download": "<path d=\"M12 15V3\" />\n  <path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" />\n  <path d=\"m7 10 5 5 5-5\" />", "layers": "<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\" />\n  <path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\" />\n  <path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\" />", "plus": "<path d=\"M5 12h14\" />\n  <path d=\"M12 5v14\" />", "minus": "<path d=\"M5 12h14\" />", "compass": "<circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z\" />", "locate-fixed": "<line x1=\"2\" x2=\"5\" y1=\"12\" y2=\"12\" />\n  <line x1=\"19\" x2=\"22\" y1=\"12\" y2=\"12\" />\n  <line x1=\"12\" x2=\"12\" y1=\"2\" y2=\"5\" />\n  <line x1=\"12\" x2=\"12\" y1=\"19\" y2=\"22\" />\n  <circle cx=\"12\" cy=\"12\" r=\"7\" />\n  <circle cx=\"12\" cy=\"12\" r=\"3\" />", "mountain": "<path d=\"M9.895 2.553a1 1 0 0 0-1.777-.021l-.061.135-6 17A1 1 0 0 0 3 21h18a1 1 0 0 0 .942-1.336l-5-14a1 1 0 0 0-1.717-.296l-1.208 1.993a1 1 0 0 1-1.752-.067z\" />", "map": "<path d=\"M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z\" />\n  <path d=\"M15 5.764v15\" />\n  <path d=\"M9 3.236v15\" />", "bike": "<path d=\"M12 17.5v-2.672a2 2 0 0 0-.586-1.414l-2.006-2.006a.5.5 0 0 1 .053-.754l3.116-2.337a.5.5 0 0 1 .716.123l1.113 1.67a2 2 0 0 0 1.664.89H17\" />\n  <circle cx=\"16\" cy=\"5\" r=\"1\" fill=\"currentColor\" />\n  <circle cx=\"18.5\" cy=\"17.5\" r=\"3.5\" />\n  <circle cx=\"5.5\" cy=\"17.5\" r=\"3.5\" />", "scissors": "<circle cx=\"6\" cy=\"6\" r=\"3\" />\n  <path d=\"M8.12 8.12 12 12\" />\n  <path d=\"M20 4 8.12 15.88\" />\n  <circle cx=\"6\" cy=\"18\" r=\"3\" />\n  <path d=\"M14.8 14.8 20 20\" />", "undo-2": "<path d=\"M9 14 4 9l5-5\" />\n  <path d=\"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11\" />", "x": "<path d=\"M18 6 6 18\" />\n  <path d=\"m6 6 12 12\" />", "trash-2": "<path d=\"M10 11v6\" />\n  <path d=\"M14 11v6\" />\n  <path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\" />\n  <path d=\"M3 6h18\" />\n  <path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\" />", "repeat": "<path d=\"m17 2 4 4-4 4\" />\n  <path d=\"M3 11v-1a4 4 0 0 1 4-4h14\" />\n  <path d=\"m7 22-4-4 4-4\" />\n  <path d=\"M21 13v1a4 4 0 0 1-4 4H3\" />", "folder-open": "<path d=\"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2\" />", "save": "<path d=\"M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z\" />\n  <path d=\"M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7\" />\n  <path d=\"M7 3v4a1 1 0 0 0 1 1h7\" />", "sliders-horizontal": "<path d=\"M10 5H3\" />\n  <path d=\"M12 19H3\" />\n  <path d=\"M14 3v4\" />\n  <path d=\"M16 17v4\" />\n  <path d=\"M21 12h-9\" />\n  <path d=\"M21 19h-5\" />\n  <path d=\"M21 5h-7\" />\n  <path d=\"M8 10v4\" />\n  <path d=\"M8 12H3\" />", "info": "<circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"M12 16v-4\" />\n  <path d=\"M12 8h.01\" />", "eye": "<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\" />\n  <circle cx=\"12\" cy=\"12\" r=\"3\" />", "eye-off": "<path d=\"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49\" />\n  <path d=\"M14.084 14.158a3 3 0 0 1-4.242-4.242\" />\n  <path d=\"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143\" />\n  <path d=\"m2 2 20 20\" />"};
 const BROUTER = 'https://brouter.de/brouter';
 const ACTIVITIES = [
   { key: 'gravel_bike', label: 'Gravel bike', profile: 'gravel', kmh: 18 },
@@ -41,9 +41,17 @@ let overlays = store.get('overlays', { hillshade: false, hiking: false, cycling:
 let actIdx = Math.min(store.get('act', 0), ACTIVITIES.length - 1);
 let routingOn = true;
 let planning = true;
-let pts = store.get('pts', []);           // anchors [lng, lat]
-let legs = [];                            // {c: [[lng,lat,z?], ...]} between anchor i and i+1
-if (pts.length > 1) pts.slice(1).forEach((p, i) => legs.push({ c: [pts[i], p] }));
+const COLORS = ['#FFDE00', '#00D1FF', '#FF3EA5', '#3DDC84', '#FF8A00', '#A78BFF'];
+// A route: anchors pts [lng, lat] and legs {c: [[lng,lat,z?], ...]} between anchor i and i+1
+const newRoute = (n) => ({ id: Date.now() + Math.random(), name: 'Route ' + n, color: COLORS[(n - 1) % COLORS.length], visible: true, pts: [], legs: [] });
+let routes = store.get('routes', []).map((r) => ({ ...r, legs: (r.legs || []).map((c) => ({ c })) }));
+routes = routes.filter((r) => r.pts && r.pts.length);
+if (!routes.length) routes = [newRoute(1)];
+let active = Math.min(store.get('active', 0), routes.length - 1);
+let pts = routes[active].pts;   // the active route's arrays; kept in step by drawRoute
+let legs = routes[active].legs;
+if (pts.length > 1 && legs.length !== pts.length - 1) legs = routes[active].legs = pts.slice(1).map((p, i) => ({ c: [pts[i], p] }));
+const R = () => routes[active];
 const view = store.get('view', { c: [-8.62, 41.15], z: 11 });
 
 /* ---------- map ---------- */
@@ -60,6 +68,7 @@ function applyLayers() {
   if (!map.getSource('route')) {
     map.addSource('route', { type: 'geojson', data: empty() });
     map.addSource('anchors', { type: 'geojson', data: empty() });
+    map.addSource('others', { type: 'geojson', data: empty() });
   }
   OVERLAYS.forEach((o) => {
     const on = overlays[o.id];
@@ -75,15 +84,18 @@ function applyLayers() {
       map.addLayer({ id: lid, type: 'raster', source: lid, paint: { 'raster-opacity': 0.85 } });
     }
   });
-  ['route-casing', 'route-line', 'anchors'].forEach((id) => map.getLayer(id) && map.removeLayer(id));
-  map.addLayer({ id: 'route-casing', type: 'line', source: 'route', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#0A0B0E', 'line-width': 8 } });
-  map.addLayer({ id: 'route-line', type: 'line', source: 'route', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#FFDE00', 'line-width': 4 } });
+  ['others-casing', 'others-line', 'route-casing', 'route-line', 'anchors'].forEach((id) => map.getLayer(id) && map.removeLayer(id));
+  const lay = { 'line-join': 'round', 'line-cap': 'round' };
+  map.addLayer({ id: 'others-casing', type: 'line', source: 'others', layout: lay, paint: { 'line-color': '#0A0B0E', 'line-width': 6, 'line-opacity': 0.8 } });
+  map.addLayer({ id: 'others-line', type: 'line', source: 'others', layout: lay, paint: { 'line-color': ['get', 'c'], 'line-width': 3 } });
+  map.addLayer({ id: 'route-casing', type: 'line', source: 'route', layout: lay, paint: { 'line-color': '#0A0B0E', 'line-width': 8 } });
+  map.addLayer({ id: 'route-line', type: 'line', source: 'route', layout: lay, paint: { 'line-color': ['get', 'c'], 'line-width': 4 } });
   map.addLayer({
     id: 'anchors', type: 'circle', source: 'anchors',
     paint: {
       'circle-radius': ['case', ['get', 'end'], 9, 6],
-      'circle-color': ['case', ['get', 'last'], '#FFDE00', '#0A0B0E'],
-      'circle-stroke-color': ['case', ['get', 'last'], '#0A0B0E', '#FFDE00'],
+      'circle-color': ['case', ['get', 'last'], ['get', 'c'], '#0A0B0E'],
+      'circle-stroke-color': ['case', ['get', 'last'], '#0A0B0E', ['get', 'c']],
       'circle-stroke-width': 3,
     },
   });
@@ -92,22 +104,29 @@ function applyLayers() {
 map.on('style.load', applyLayers);
 const empty = () => ({ type: 'FeatureCollection', features: [] });
 
-function allCoords() {
+function allCoords(rl = legs) {
   const out = [];
-  legs.forEach((l, i) => l.c.forEach((c, j) => { if (i === 0 || j > 0) out.push(c); }));
+  rl.forEach((l, i) => l.c.forEach((c, j) => { if (i === 0 || j > 0) out.push(c); }));
   return out;
 }
 function drawRoute() {
   const src = map.getSource('route');
   if (!src) return;
   const coords = allCoords();
-  src.setData({ type: 'FeatureCollection', features: coords.length > 1 ? [{ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: coords } }] : [] });
+  const col = R().color;
+  R().pts = pts; R().legs = legs;
+  src.setData({ type: 'FeatureCollection', features: coords.length > 1 && R().visible ? [{ type: 'Feature', properties: { c: col }, geometry: { type: 'LineString', coordinates: coords } }] : [] });
+  map.getSource('others').setData({
+    type: 'FeatureCollection',
+    features: routes.filter((r, i) => i !== active && r.visible && r.legs.length).map((r) => ({ type: 'Feature', properties: { c: r.color }, geometry: { type: 'LineString', coordinates: allCoords(r.legs) } })),
+  });
   map.getSource('anchors').setData({
     type: 'FeatureCollection',
-    features: pts.map((p, i) => ({ type: 'Feature', properties: { i, end: i === 0 || i === pts.length - 1, last: i === pts.length - 1 && i > 0 }, geometry: { type: 'Point', coordinates: p } })),
+    features: pts.map((p, i) => ({ type: 'Feature', properties: { i, c: col, end: i === 0 || i === pts.length - 1, last: i === pts.length - 1 && i > 0 }, geometry: { type: 'Point', coordinates: p } })),
   });
   updateStats();
-  store.set('pts', pts);
+  renderRoutes();
+  saveRoutes();
 }
 
 /* ---------- routing ---------- */
@@ -123,13 +142,14 @@ async function fetchLeg(a, b) {
     return g.features[0].geometry.coordinates;
   } finally { clearTimeout(timer); }
 }
+const alive = (leg) => routes.some((r) => r.legs.includes(leg));
 async function computeLeg(leg, a, b) {
   if (!routingOn) { leg.c = [a, b]; return; }
   try {
     const c = await fetchLeg(a, b);
-    if (legs.includes(leg)) { leg.c = c; drawRoute(); }
+    if (alive(leg)) { leg.c = c; drawRoute(); }
   } catch (e) {
-    if (legs.includes(leg)) { leg.c = [a, b]; drawRoute(); }
+    if (alive(leg)) { leg.c = [a, b]; drawRoute(); }
     toast('Routing failed here, straight line used');
   }
 }
@@ -194,46 +214,62 @@ map.on('moveend', () => store.set('view', { c: [map.getCenter().lng, map.getCent
 map.on('rotate', () => { $('compass').firstChild.style.transform = `rotate(${-map.getBearing()}deg)`; });
 
 /* ---------- stats & profile ---------- */
-const R = 6371008.8;
+const EARTH = 6371008.8;
 const hav = (a, b) => {
   const r = Math.PI / 180, dLat = (b[1] - a[1]) * r, dLon = (b[0] - a[0]) * r;
   const h = Math.sin(dLat / 2) ** 2 + Math.cos(a[1] * r) * Math.cos(b[1] * r) * Math.sin(dLon / 2) ** 2;
-  return 2 * R * Math.asin(Math.sqrt(h));
+  return 2 * EARTH * Math.asin(Math.sqrt(h));
 };
 const fmt = (n, d = 0) => n.toFixed(d).replace('.', ',');
 let profData = null;
-function updateStats() {
-  const c = allCoords();
-  if (c.length < 2) {
-    ['d', 'u', 'dn', 'h', 't'].forEach((k) => ($('s-' + k).textContent = '–'));
-    $('prof-svg').innerHTML = ''; $('prof-msg').style.display = 'flex'; profData = null;
-    return;
-  }
+/* distance, climb, descent and highest point of a list of coordinates [lng, lat, z?] */
+function metrics(c) {
+  if (c.length < 2) return null;
   let dist = 0; const xs = [0];
   for (let i = 1; i < c.length; i++) { dist += hav(c[i - 1], c[i]); xs.push(dist); }
-  $('s-d').textContent = fmt(dist / 1000, 1) + ' km';
   const hasZ = c.every((p) => typeof p[2] === 'number');
-  if (!hasZ) {
-    ['u', 'dn', 'h'].forEach((k) => ($('s-' + k).textContent = '–'));
-    $('s-t').textContent = time(dist / 1000 / ACTIVITIES[actIdx].kmh);
-    $('prof-svg').innerHTML = ''; $('prof-msg').textContent = 'No elevation for straight lines'; $('prof-msg').style.display = 'flex'; profData = null;
+  const m = { c, xs, dist, hasZ, up: 0, dn: 0, hi: 0 };
+  if (hasZ) {
+    const z = c.map((p) => p[2]);
+    const sm = z.map((_, i) => { let s = 0, n = 0; for (let k = Math.max(0, i - 2); k <= Math.min(z.length - 1, i + 2); k++) { s += z[k]; n++; } return s / n; });
+    for (let i = 1; i < sm.length; i++) { const d = sm[i] - sm[i - 1]; d > 0 ? (m.up += d) : (m.dn -= d); }
+    m.hi = Math.max(...z);
+  }
+  m.hours = dist / 1000 / ACTIVITIES[actIdx].kmh + m.up / 600;
+  return m;
+}
+function updateStats() {
+  const m = metrics(allCoords());
+  const box = $('prof-svg');
+  if (!m) {
+    ['d', 'u', 'dn', 'h', 't'].forEach((k) => ($('s-' + k).textContent = '–'));
+    box.innerHTML = ''; $('prof-msg').textContent = 'Add two points to see the profile'; $('prof-msg').style.display = 'flex'; profData = null;
     return;
   }
-  const z = c.map((p) => p[2]);
-  const sm = z.map((_, i) => { let s = 0, n = 0; for (let k = Math.max(0, i - 2); k <= Math.min(z.length - 1, i + 2); k++) { s += z[k]; n++; } return s / n; });
-  let up = 0, dn = 0;
-  for (let i = 1; i < sm.length; i++) { const d = sm[i] - sm[i - 1]; d > 0 ? (up += d) : (dn -= d); }
-  const hi = Math.max(...z);
-  $('s-u').textContent = '+' + fmt(up) + ' m';
-  $('s-dn').textContent = '−' + fmt(dn) + ' m';
-  $('s-h').textContent = fmt(hi) + ' m';
-  const hours = dist / 1000 / ACTIVITIES[actIdx].kmh + up / 600;
-  $('s-t').textContent = time(hours);
-  const mn = Math.min(...z) - 10, mx = hi + 10, tot = xs[xs.length - 1] || 1;
-  const pp = c.map((p, i) => `${(xs[i] / tot) * 1000},${108 - ((p[2] - mn) / (mx - mn)) * 100}`).join(' ');
-  $('prof-svg').innerHTML = `<polygon points="0,112 ${pp} 1000,112" fill="#FFDE0033"/><polyline points="${pp}" fill="none" stroke="#FFDE00" stroke-width="1.5" vector-effect="non-scaling-stroke"/>`;
-  $('prof-msg').style.display = 'none';
-  profData = { c, xs, tot, mn, mx };
+  $('s-d').textContent = fmt(m.dist / 1000, 1) + ' km';
+  if (!m.hasZ) {
+    ['u', 'dn', 'h'].forEach((k) => ($('s-' + k).textContent = '–'));
+    $('s-t').textContent = time(m.dist / 1000 / ACTIVITIES[actIdx].kmh);
+    box.innerHTML = ''; $('prof-msg').textContent = 'No elevation for straight lines'; $('prof-msg').style.display = 'flex'; profData = null;
+    return;
+  }
+  $('s-u').textContent = '+' + fmt(m.up) + ' m';
+  $('s-dn').textContent = '−' + fmt(m.dn) + ' m';
+  $('s-h').textContent = fmt(m.hi) + ' m';
+  $('s-t').textContent = time(m.hours);
+  // profiles of every visible route with elevation, on one common scale so they can be compared
+  const all = routes.map((r, i) => ({ r, i, m: i === active ? m : metrics(allCoords(r.legs)) })).filter((x) => x.m && x.m.hasZ && x.r.visible);
+  const tot = Math.max(...all.map((x) => x.m.dist)) || 1;
+  const zs = all.flatMap((x) => x.m.c.map((p) => p[2]));
+  const mn = Math.min(...zs) - 10, mx = Math.max(...zs) + 10;
+  const line = (x) => x.m.c.map((p, k) => `${(x.m.xs[k] / tot) * 1000},${108 - ((p[2] - mn) / (mx - mn)) * 100}`).join(' ');
+  let svg = '';
+  all.filter((x) => x.i !== active).forEach((x) => { svg += `<polyline points="${line(x)}" fill="none" stroke="${x.r.color}" stroke-width="1.5" opacity=".8" vector-effect="non-scaling-stroke"/>`; });
+  const a = all.find((x) => x.i === active);
+  if (a) { const pp = line(a); svg += `<polygon points="0,112 ${pp} ${(a.m.dist / tot) * 1000},112" fill="${R().color}33"/><polyline points="${pp}" fill="none" stroke="${R().color}" stroke-width="2" vector-effect="non-scaling-stroke"/>`; }
+  box.innerHTML = svg; $('prof-msg').style.display = 'none';
+  profData = { c: m.c, xs: m.xs, tot };
+  profData.scale = tot; profData.own = m.dist;
 }
 const time = (h) => `${Math.floor(h)}:${String(Math.round((h % 1) * 60)).padStart(2, '0')} h`;
 const profEl = $('prof');
@@ -241,7 +277,7 @@ function profMove(ev) {
   if (!profData) return;
   const r = profEl.getBoundingClientRect();
   const t = ((ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left) / r.width;
-  const d = Math.max(0, Math.min(1, t)) * profData.tot;
+  const d = Math.min(profData.own, Math.max(0, Math.min(1, t)) * profData.scale);
   let i = profData.xs.findIndex((x) => x >= d); if (i < 0) i = profData.xs.length - 1;
   const p = profData.c[i];
   if (!profMarker) { const el = document.createElement('div'); el.className = 'pm'; profMarker = new maplibregl.Marker({ element: el }); }
@@ -300,7 +336,46 @@ $('locate').onclick = () => {
     map.flyTo({ center: ll, zoom: Math.max(map.getZoom(), 14) });
   }, () => toast('Could not get your location'), { enableHighAccuracy: true, timeout: 15000 });
 };
-$('m-reset').onclick = () => { try { Object.keys(localStorage).filter((k) => k.startsWith('senda.')).forEach((k) => localStorage.removeItem(k)); } catch {} pts = []; legs = []; drawRoute(); toast('Forgotten'); };
+$('m-reset').onclick = () => { try { Object.keys(localStorage).filter((k) => k.startsWith('senda.')).forEach((k) => localStorage.removeItem(k)); } catch {} routes = [newRoute(1)]; selectRoute(0); toast('Forgotten'); };
+
+/* several routes: select, colour, show/hide, delete, compare */
+function saveRoutes() {
+  const round = (c) => c.map((p) => p.map((v, k) => (k < 2 ? Math.round(v * 1e5) / 1e5 : Math.round(v))));
+  const data = routes.map((r) => ({ name: r.name, color: r.color, visible: r.visible, pts: r.pts, legs: r.legs.map((l) => round(l.c)) }));
+  store.set('active', active);
+  store.set('routes', data);
+}
+function addRoute(name) {
+  const n = routes.length + 1;
+  const r = newRoute(n);
+  if (name) r.name = name;
+  const used = new Set(routes.map((x) => x.color));
+  r.color = COLORS.find((c) => !used.has(c)) || r.color;
+  routes.push(r);
+  selectRoute(routes.length - 1);
+}
+function selectRoute(i) {
+  active = i; pts = routes[i].pts; legs = routes[i].legs;
+  if (pts.length > 1 && legs.length !== pts.length - 1) legs = routes[i].legs = pts.slice(1).map((p, k) => ({ c: [pts[k], p] }));
+  drawRoute();
+}
+function renderRoutes() {
+  const box = $('routes-list');
+  box.innerHTML = routes.map((r, i) => {
+    const m = metrics(allCoords(r.legs));
+    const info = m ? `${fmt(m.dist / 1000, 1)} km${m.hasZ ? ` · +${fmt(m.up)} m · ${time(m.hours)}` : ''}` : 'Empty';
+    return `<div class="row rr ${i === active ? 'sel' : ''}" data-r="${i}"><button class="sw" data-c="${i}" style="background:${r.color}" aria-label="Colour"></button><div class="rn">${r.name}<small>${info}</small></div><button class="bare" data-v="${i}" aria-label="Show or hide"><svg class="i" viewBox="0 0 24 24" style="opacity:${r.visible ? 1 : .35}">${ICONS[r.visible ? 'eye' : 'eye-off']}</svg></button><button class="bare" data-x="${i}" aria-label="Delete"><svg class="i" viewBox="0 0 24 24">${ICONS['x']}</svg></button></div>`;
+  }).join('');
+  box.querySelectorAll('[data-r]').forEach((e) => (e.onclick = (ev) => {
+    const t = ev.target.closest('button');
+    const i = +e.dataset.r;
+    if (t && t.dataset.c !== undefined) { routes[i].color = COLORS[(COLORS.indexOf(routes[i].color) + 1) % COLORS.length]; drawRoute(); return; }
+    if (t && t.dataset.v !== undefined) { routes[i].visible = !routes[i].visible; drawRoute(); return; }
+    if (t && t.dataset.x !== undefined) { routes.splice(i, 1); if (!routes.length) routes.push(newRoute(1)); selectRoute(Math.min(active > i ? active - 1 : active, routes.length - 1)); return; }
+    if (i !== active) selectRoute(i);
+  }));
+}
+$('r-new').onclick = () => { addRoute(); if (!planning) $('plan').onclick(); };
 
 /* layers panel */
 function renderLayers() {
@@ -338,6 +413,7 @@ $('file').onchange = async (e) => {
   if (!nodes.length) nodes = [...doc.getElementsByTagName('rtept')];
   const c = nodes.map((n) => { const ele = n.getElementsByTagName('ele')[0]; const p = [parseFloat(n.getAttribute('lon')), parseFloat(n.getAttribute('lat'))]; if (ele) p.push(parseFloat(ele.textContent)); return p; }).filter((p) => !isNaN(p[0]) && !isNaN(p[1]));
   if (c.length < 2) return toast('No track points found in this file');
+  addRoute(f.name.replace(/\.gpx$/i, '') || undefined);
   pts = [c[0].slice(0, 2), c[c.length - 1].slice(0, 2)]; legs = [{ c }];
   if (planning) $('plan').onclick();
   drawRoute(); fitRoute(); showPanel('p-routes'); e.target.value = '';
@@ -351,6 +427,6 @@ $('r-save').onclick = () => {
 };
 
 /* start */
-setActivity(); renderLayers();
+setActivity(); renderLayers(); renderRoutes();
 if (innerWidth < 760) { document.querySelectorAll('.panel').forEach((p) => p.classList.remove('show')); $('tab-routes').classList.remove('on'); }
 map.getCanvas().style.cursor = 'crosshair';
