@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Senda Maps · maps and GPS for the outdoors</title>
+<meta name="claude:search" content="Feature overview page for an Android maps and GPS app for cycling and hiking. Shows topographic relief maps, a slope-coloured elevation profile, offline maps, routing, Strava, live position sharing and safety features. Black background, white lines, yellow accent.">
+<style>
+:root{--bg:#0A0B0E;--fg:#fff;--y:#FFDE00;--dim:#9a9ca3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:300 16px/1.6 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+a{color:var(--y)}
+header,section,footer{max-width:1040px;margin:0 auto;padding:40px 22px}
+header{padding-top:64px}
+header img{width:84px;height:84px}
+h1{font-weight:300;font-size:clamp(34px,6vw,56px);margin:18px 0 6px}
+h1 span{color:var(--y)}
+h2{font-weight:300;font-size:22px;text-transform:uppercase;letter-spacing:.12em;border-bottom:1px solid #fff;padding-bottom:8px;margin:0 0 22px}
+p.lead{font-size:18px;max-width:720px;color:#e6e6e6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+.card{border:1px solid #fff;padding:16px 18px}
+.card h3{margin:0 0 6px;font-weight:400;font-size:16px}
+.card p{margin:0;color:#d7d7d9;font-size:14px}
+.tag{display:inline-block;border:1px solid var(--y);color:var(--y);font-size:11px;padding:0 6px;margin-left:6px;letter-spacing:.06em;vertical-align:middle}
+.tag.t{border-color:var(--dim);color:var(--dim)}
+figure{margin:0 0 26px;border:1px solid #fff}
+figure img{display:block;width:100%;height:auto}
+figcaption{padding:10px 14px;font-size:13px;color:var(--dim);border-top:1px solid #fff}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px;align-items:start}
+.legend span{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin:0 4px 0 12px}
+.note{color:var(--dim);font-size:13px}
+footer{border-top:1px solid #fff;color:var(--dim);font-size:13px}
+</style></head><body>
+<header>
+<img src="icon.svg" alt="Senda Maps icon">
+<h1><span>Senda</span> Maps</h1>
+<p class="lead">A light Android maps and GPS app for cycling, hiking and everything else outdoors. No Google Play Services. It opens fast, works offline and tells you where you are.</p>
+<p class="note">Version 0.84 · Android 8+ · Under active development.</p>
+</header>
+<section><h2>Relief you can read</h2><div class="cols">
+<figure><img src="topografia.png" alt="Topographic map coloured by elevation with hillshade and contour lines"><figcaption>Topography: colour by elevation, hillshade and contour lines, computed on the phone (illustrative image, Serra da Estrela, Portugal). Elevation data: Terrarium/Mapzen (SRTM, NASADEM and other open sources).</figcaption></figure>
+<div><div class="card"><h3>Topography with adjustable colour scale</h3><p>Colours by elevation that fit the route or the view, a legend always at hand, and several colour scales to choose from.</p></div><br><div class="card"><h3>Hillshade and contour lines</h3><p>Independent switches. Contours carry heights on the main lines and work offline wherever the relief was downloaded.</p></div><br><div class="card"><h3>Ruler to the map centre</h3><p>Drag the map and read distance, height difference and altitude of the point at the centre.</p></div></div></div></section>
+<section><h2>Slope you can see</h2><div class="cols"><div><div class="card"><h3>Slope-coloured profile</h3><p>Tap, drag and zoom. Altitude from terrain and barometer. Smoothing down to 1–2 m.</p></div><br><div class="card"><h3>Climb view</h3><p>While following a route, the bottom panel shows each climb as you reach it: coloured profile, distance and ascent left, slope now, average of the rest.</p></div></div>
+<figure><img src="perfil.png" alt="Elevation profile coloured by slope"><figcaption>Elevation profile coloured by slope (illustrative example, same terrain as above). <span class="legend"><span style="background:#ffe600"></span>0–3 %<span style="background:#ffb000"></span>3–7 %<span style="background:#ff7a00"></span>7–10 %<span style="background:#e00000"></span>10–15 %<span style="background:#6b1500"></span>&gt;15 %</span></figcaption></figure></div></section>
+<section><h2>Know where you are</h2><div class="grid"><div class="card"><h3>Road, municipality and parish <span class="tag">NEW</span></h3><p>A line under the map with the road, concelho and freguesia, and a voice alert when the concelho changes.</p></div><div class="card"><h3>Which mountain range <span class="tag">NEW</span></h3><p>The location box also names the serra you are in (mainland Portugal), and describes the ruler point when you use it.</p></div><div class="card"><h3>Wikipedia points <span class="tag">NEW</span></h3><p>Download by country, tap a point to read what it is and open the article.</p></div><div class="card"><h3>Points of interest</h3><p>From OpenStreetMap, cached for a week, with several fallback servers.</p></div><div class="card"><h3>Live position link</h3><p>Send a link; the other person sees where you are on a page, updating even while you stand still.</p></div></div></section>
+<section><h2>Routes</h2><div class="grid"><div class="card"><h3>Planner with live totals</h3><p>While you draw, the planner shows the total distance, the cumulative ascent (elevation gain) and the slope-coloured elevation profile, and they update as you change the route. Add points by tapping, drag any point, insert one on the line, delete one or undo, and see the result straight away.</p></div><div class="card"><h3>Routing with BRouter</h3><p>BRouter joins your points along ways suited to your activity: road bike, gravel, MTB, walking and more.</p></div><div class="card"><h3>Offline routing</h3><p>Routing data is part of the area download, so you can plan with no signal.</p></div><div class="card"><h3>Turn guidance</h3><p>Large arrow signs at turns, distance to the next one and spoken instructions.</p></div><div class="card"><h3>Off-route alerts</h3><p>Voice, vibration, a shrill beep and a black-and-white flash. Can play at full volume even on silent. Test button included.</p></div><div class="card"><h3>Route statistics</h3><p>Tap any route: times, speeds, climbs, descents, sections, laps and profile.</p></div><div class="card"><h3>Strava integration</h3><p>Connect with your own Strava API access (client ID and secret) to bring in your activities.</p></div></div></section>
+<section><h2>Offline maps</h2><div class="grid"><div class="card"><h3>Download an area</h3><p>Draw the rectangle, see the space needed and the space free, then download map, relief and routing together. Runs in the background with a notification.</p></div><div class="card"><h3>Download along a route</h3><p>A strip of 5, 10 or 20 km on each side.</p></div><div class="card"><h3>Offline aerial photos</h3><p>Orthophotos of Portugal and Spain, with a choice of detail and a preview.</p></div><div class="card"><h3>Custom military-chart style</h3><p>A custom-made map style that imitates a military chart, in day and night versions.</p></div></div></section>
+<section><h2>Safety and data</h2><div class="grid"><div class="card"><h3>Crash-proof recording</h3><p>Recording is saved point by point and resumes by itself after a crash or restart. The open route, the planner and the map view come back as they were.</p></div><div class="card"><h3>Fall alert</h3><p>After a hard impact and no movement: 30 s of beeping, then an SMS with your position to your emergency contacts.</p></div><div class="card"><h3>Battery saver</h3><p>Less frequent GPS and a black screen after 10 s while recording.</p></div></div></section>
+<section><h2>Make it yours</h2><div class="grid"><div class="card"><h3>Dark mode</h3><p>Light, dark, automatic, or "Sun" (light by day, dark from sunset to sunrise).</p></div><div class="card"><h3>Colour customisation</h3><p>Pick the app colour from presets or your own. Choose the colour of the recorded track and of the position arrow.</p></div><div class="card"><h3>Your own dashboard</h3><p>Long-press any number on the panel and choose which statistic it shows: compact or complete layouts, from big speed only to everything.</p></div><div class="card"><h3>Full-screen map</h3><p>Translucent bars with adjustable opacity.</p></div></div></section>
+<footer>
+<p>Map data: © OpenStreetMap contributors; aerial photos: DGT (Portugal) and PNOA/IGN (Spain); relief: Mapterhorn and Terrarium/Mapzen; routing: BRouter. Maps rendered with MapLibre. Icons Lucide, font JetBrains Mono.</p>
+<p>Senda Maps is a personal project in development. This page describes version 0.84.</p>
+</footer></body></html>
