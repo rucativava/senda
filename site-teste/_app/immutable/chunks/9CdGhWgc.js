@@ -1,1 +1,0 @@
-import"./l0sNRNKZ.js";import"./CfBwV2Yx.js";var i;(function(p){p.Nsis="nsis",p.Msi="msi",p.Deb="deb",p.Rpm="rpm",p.AppImage="appimage",p.App="app"})(i||(i={}));async function a(){}export{a as checkForUpdates};
