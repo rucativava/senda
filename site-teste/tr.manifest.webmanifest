@@ -1,0 +1,18 @@
+{
+  "name": "Senda Maps",
+  "short_name": "Senda",
+  "description": "Gelişmiş rota planlama özellikleri ve dosya işleme araçları, harika haritalar ve ayrıntılı veri görselleştirmeleri ile GPX dosyalarını çevrimiçi görüntüleyin, düzenleyin ve oluşturun.",
+  "start_url": "tr/app",
+  "display": "standalone",
+  "lang": "tr",
+  "scope": "tr/app",
+  "id": "tr/app",
+  "icons": [
+    {
+      "src": "pwa-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

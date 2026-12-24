@@ -1,0 +1,18 @@
+{
+  "name": "Senda Maps",
+  "short_name": "Senda",
+  "description": "Zobrazujte, upravujte a vytvářejte GPX soubory online s pokročilými možnostmi plánování tras a nástroji ke zpracování souborů, krásnými mapami a podrobnými vizualizacemi dat.",
+  "start_url": "cs/app",
+  "display": "standalone",
+  "lang": "cs",
+  "scope": "cs/app",
+  "id": "cs/app",
+  "icons": [
+    {
+      "src": "pwa-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

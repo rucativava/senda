@@ -1,0 +1,18 @@
+{
+  "name": "Senda Maps",
+  "short_name": "Senda",
+  "description": "GPX-Dateien online anzeigen, bearbeiten und erstellen mit erweiterten Routenplanungs- und Dateiverarbeitungswerkzeugen, schönen Karten und detaillierten Datenvisualisierungen.",
+  "start_url": "de/app",
+  "display": "standalone",
+  "lang": "de",
+  "scope": "de/app",
+  "id": "de/app",
+  "icons": [
+    {
+      "src": "pwa-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

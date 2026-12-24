@@ -1,0 +1,18 @@
+{
+  "name": "Senda Maps",
+  "short_name": "Senda",
+  "description": "Visualizza, modifica e genera file GPX online con avanzate funzionalità di pianificazione del percorso e strumenti di elaborazione dei file, mappe eleganti e visualizzazione dettagliata dei dati.",
+  "start_url": "it/app",
+  "display": "standalone",
+  "lang": "it",
+  "scope": "it/app",
+  "id": "it/app",
+  "icons": [
+    {
+      "src": "pwa-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

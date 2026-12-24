@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Senda Maps · Features</title>
+<link rel="icon" href="favicon.png">
+<style>
+:root { color-scheme: dark; --bg:#000; --fg:#fff; --muted:#8a8a8a; --card:#000; --line:#fff; --accent:#fff; }
+@font-face { font-family:'JetBrains Mono'; font-weight:300; font-display:swap; src:url(fonts/jetbrains-mono-latin-300-normal.woff2) format('woff2'); }
+@font-face { font-family:'JetBrains Mono'; font-weight:200; font-display:swap; src:url(fonts/jetbrains-mono-latin-200-normal.woff2) format('woff2'); }
+* { box-sizing: border-box; border-radius:0 !important; }
+body { margin:0; font:300 15px/1.6 'JetBrains Mono',ui-monospace,monospace; background:var(--bg); color:var(--fg); }
+main { max-width:860px; margin:0 auto; padding:24px 20px 64px; }
+header { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+h1 { font-size:28px; font-weight:200; margin:12px 0 4px; }
+h2 { font-size:20px; font-weight:200; margin:32px 0 8px; padding-top:8px; border-top:1px solid var(--line); }
+b, strong, th { font-weight:300; }
+p.lead { color:var(--muted); margin:0 0 8px; }
+a { color:var(--accent); text-underline-offset:3px; }
+.card { background:var(--card); border:1px solid var(--line); padding:4px 18px 10px; margin:12px 0; }
+ul { padding-left:20px; margin:8px 0; }
+li { margin:5px 0; }
+kbd { background:var(--bg); border:1px solid var(--line); padding:0 5px; font:300 13px 'JetBrains Mono',ui-monospace,monospace; }
+.tag { display:inline-block; font-size:12px; padding:0 8px; border:1px solid var(--line); color:var(--muted); margin-left:6px; vertical-align:middle; }
+.scale { display:flex; height:16px; overflow:hidden; margin:8px 0 2px; border:1px solid var(--line); }
+.scale span { flex:1; }
+.ticks { display:flex; justify-content:space-between; font-size:12px; color:var(--muted); }
+footer { margin-top:40px; color:var(--muted); font-size:14px; }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div>
+    <h1>Senda Maps</h1>
+    <p class="lead"><span>Features of the personal version of gpx.studio.</span></p>
+  </div>
+  </header>
+<p class="lead" style="color:var(--fg)"><span>Senda Maps is a fork of <a href="https://gpx.studio">gpx.studio</a>. Huge thanks to the gpx.studio team for their remarkable work: an open, fast and beautifully designed GPX tool that made all of this possible. All credit for the foundation goes to them.</span></p>
+<p><a href="app"><span>← Back to the map</span></a> · <a href="help"><span>Original manual (gpx.studio)</span></a></p>
+
+<h2><span>Maps</span></h2>
+<div class="card"><ul>
+  <li><b>OpenStreetMap</b> is the default map. <b>Liberty</b> comes from OpenFreeMap.</li>
+  <li><b>Google Satellite</b> and <b>Google Hybrid</b>.</li>
+  <li>Many official national maps and extra layers (trails, cycling, railways) in the Layers menu.</li>
+  <li>No dependency on gpx.studio's map servers.</li>
+</ul></div>
+
+<h2><span>Routing</span></h2>
+<div class="card"><ul>
+  <li>All routing uses <b>BRouter</b> (brouter.de): bike, road, gravel, MTB, foot, motorcycle, water and rail.</li>
+  <li>Elevation of the route points comes from <b>Mapterhorn</b>.</li>
+</ul></div>
+
+<h2><span>Slope colours</span></h2>
+<div class="card"><ul>
+  <li>The track on the map and the elevation profile use the <b>same colour scale</b>, similar to OruxMaps. Turn it on with <i>Show slope on map</i> and <i>Fill: Slope</i>.</li>
+  <li>Any climb is yellow, goes through orange and turns <b>red only from 8 %</b>, dark red at 15 % and dark brown from 18 %. Flat and descents down to −1 % are green. Then cyan and blues down to −25 %.</li>
+  <li>Slope <b>smoothing</b>: 5, 10 (default), 20 or 40 m. Larger values give fewer short extremes. Map and profile always share the same one.</li>
+</ul>
+<div class="scale" style="background:linear-gradient(90deg,#0000ff,#0060ff,#00a0ff,#00ffff,#00d000,#ffff00,#ff8000,#ff0000,#8b0000,#3b1f0e)"></div>
+<div class="ticks"><span>−25 %</span><span>−1 %</span><span>0</span><span>8 %</span><span>15 %</span><span>18 %+</span></div></div>
+
+<h2><span>Topography</span></h2>
+<div class="card"><ul>
+  <li>Terrain layer with <b>elevation colours</b>, hillshade and contour lines from Mapterhorn (Layers menu → Topography).</li>
+  <li>Bar at the bottom left, above the km scale: <b>on/off button</b>, colour scale with numbers in metres, a <b>lock</b> to fix the scale, <b>opacity</b>, and a button to <b>fit the scale to the min and max elevation</b> of the selected track (it stays locked).</li>
+  <li>Unlocked, the scale adjusts itself to what is on the map.</li>
+</ul></div>
+
+<h2><span>Elevation profile</span></h2>
+<div class="card"><ul>
+  <li><b>Vertical scale</b>: Auto, ×5, ×10 or ×20. With ×N the ratio is exact, so the same gradient always has the same angle. If it does not fit, the chart gets narrower instead of being distorted. The axis numbers show the real elevations.</li>
+  <li>Panel height is <b>adjustable</b> by dragging its top edge, and it is remembered.</li>
+  <li><b>Zoom at the pointer</b> with the wheel or trackpad. <kbd>Shift</kbd> + drag to pan. Double-click or the ⤢ button resets the zoom.</li>
+  <li><b>Dragging</b> selects a stretch: it is marked in <b>white with a black outline</b> on the map, and the panel shows distance, D+/D−, start and end elevation, mean slope, min and max. A click on the chart clears the selection.</li>
+</ul></div>
+
+<h2><span>Map</span></h2>
+<div class="card"><ul>
+  <li>⛶ button under the zoom to fit the track, same as <kbd>⌘</kbd> + <kbd>Enter</kbd>.</li>
+  <li>Points of interest from Overpass.</li>
+</ul></div>
+
+<h2><span>Strava <span class="tag">experimental</span></span></h2>
+<div class="card"><ul>
+  <li>Heatmap from the <b>Strava export archive (.zip)</b>, with GPX, TCX and FIT. It is stored in the browser and nothing is sent out. Tested with test files, not yet with a real archive.</li>
+  <li>The Strava API now requires a subscription, so it is on hold.</li>
+</ul></div>
+
+<footer>
+  
+  <span>Senda Maps is a personal copy of <a href="https://github.com/gpxstudio/gpx.studio">gpx.studio</a> (MIT license). All credit for the original work goes to the gpx.studio team.</span>
+</footer>
+</main>
+</body>
+</html>

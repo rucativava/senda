@@ -1,0 +1,18 @@
+{
+  "name": "Senda Maps",
+  "short_name": "Senda",
+  "description": "Visualitza, edita i crea fitxers GPX en línia amb capacitats avançades de planificació de rutes i eines de processament de fitxers, mapes bonics i visualitzacions de dades detallades.",
+  "start_url": "ca/app",
+  "display": "standalone",
+  "lang": "ca",
+  "scope": "ca/app",
+  "id": "ca/app",
+  "icons": [
+    {
+      "src": "pwa-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
