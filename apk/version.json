@@ -1,1 +1,1 @@
-{"versionCode": 197, "versionName": "0.109.7", "apk": "senda-197.apk", "notes": "The map no longer jumps while following, glides between GPS fixes and turns gradually. Turn Smooth map movement on in Settings."}
+{"versionCode": 199, "versionName": "0.109.9", "apk": "senda-199.apk", "notes": "The map follows you from the first position when a recording starts. Automatic pause is a small sign in the top bar. Recording reworked for rides up to 500 km."}
