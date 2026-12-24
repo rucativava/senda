@@ -438,7 +438,7 @@ function setFold(el, id, on, keep = true) {
   sizeUi(); syncChips();
 }
 document.querySelectorAll('.panel').forEach((p) => {
-  const h = p.querySelector('h3'); if (!h || p.id === 'p-menu' || p.id === 'p-routes' || p.id === 'p-projects') return;
+  const h = p.querySelector('h3'); if (!h || p.id === 'p-menu' || p.id === 'p-routes' || p.id === 'p-projects' || p.id === 'p-layers') return;
   h.classList.add('cap'); h.insertAdjacentHTML('beforeend', '<span class="tri">▼</span>'); makeChip(p, p.id);
   h.onclick = () => setFold(p, p.id, !p.classList.contains('collapsed'));
   if (folded[p.id]) setFold(p, p.id, true);
@@ -462,7 +462,6 @@ function showPanel(id) {
 }
 document.querySelectorAll('.tab').forEach((t) => { t.insertAdjacentHTML('beforeend', '<span class="tri">▲</span>'); t.onclick = () => showPanel(t.dataset.p); });
 $('b-menu').onclick = () => showPanel('p-menu');
-$('lay').onclick = () => $('lp').classList.toggle('show');
 function setPlanning(on) {
   planning = on;
   $('plan').classList.toggle('on', planning); $('planner').classList.toggle('hide', !planning);
@@ -622,7 +621,7 @@ function renderLayers() {
   $('bases').innerHTML = BASES.map((b) => `<div class="row ${b.id === base ? 'sel' : ''}" data-b="${b.id}"><span data-i="map"></span><div>${b.label}</div></div>`).join('');
   $('overlays').innerHTML = OVERLAYS.map((o) => `<div class="row ${overlays[o.id] ? 'sel' : ''}" data-o="${o.id}"><span data-i="mountain"></span><div>${o.label}<small>${o.sub}</small></div></div>`).join('');
   $('viewopts').innerHTML = [['markers', 'Distance markers', 'A number every few km'], ['arrows', 'Direction arrows', 'Along the route'], ['slope', 'Slope colours', 'On the route and the profile']].map(([k, l, sub]) => `<div class="row ${opts[k] ? 'sel' : ''}" data-v="${k}"><span data-i="route"></span><div>${l}<small>${sub}</small></div></div>`).join('');
-  document.querySelectorAll('#lp [data-i]').forEach((e) => !e.querySelector(':scope > svg') && e.insertAdjacentHTML('afterbegin', `<svg class="i" viewBox="0 0 24 24">${ICONS[e.dataset.i]}</svg>`));
+  document.querySelectorAll('#p-layers [data-i]').forEach((e) => !e.querySelector(':scope > svg') && e.insertAdjacentHTML('afterbegin', `<svg class="i" viewBox="0 0 24 24">${ICONS[e.dataset.i]}</svg>`));
   $('tolrow').onclick = () => { opts.tol = SLOPE_TOLS[(SLOPE_TOLS.indexOf(opts.tol) + 1) % SLOPE_TOLS.length]; store.set('opts', opts); drawRoute(); renderLayers(); };
   $('tolv').textContent = opts.tol + ' m';
   document.querySelectorAll('[data-v]').forEach((e) => (e.onclick = () => {
