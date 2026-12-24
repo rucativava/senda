@@ -1,1 +1,1 @@
-{"versionCode": 189, "versionName": "0.108.2", "apk": "senda-189.apk", "notes": "Voice commands stay on with a Talk now banner until 5 seconds without speech."}
+{"versionCode": 190, "versionName": "0.108.3", "apk": "senda-190.apk", "notes": "Voice commands: error 11 fixed, one Listening bar, volume trigger waits for quiet."}
