@@ -88,3 +88,5 @@ h3.cap,.bhead{display:flex;justify-content:space-between;align-items:center;curs
 .tab .tri{margin-left:6px;color:inherit}
 .panel#p-routes>h3:first-child,.panel#p-projects>h3:first-child{display:none}
 #sel-title{display:none}
+
+body.dropping::after{content:'Drop GPX files to load';position:fixed;inset:12px;border:2px dashed var(--y);background:rgba(10,11,14,.55);color:var(--y);display:flex;align-items:center;justify-content:center;font-size:18px;z-index:50;pointer-events:none}

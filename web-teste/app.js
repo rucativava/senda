@@ -655,18 +655,41 @@ $('q').addEventListener('keydown', (e) => { if (e.key === 'Enter') search(); if 
 
 /* GPX */
 $('r-open').onclick = () => $('file').click();
-$('file').onchange = async (e) => {
-  const f = e.target.files[0]; if (!f) return;
-  const doc = new DOMParser().parseFromString(await f.text(), 'text/xml');
-  let nodes = [...doc.getElementsByTagName('trkpt')];
-  if (!nodes.length) nodes = [...doc.getElementsByTagName('rtept')];
-  const c = nodes.map((n) => { const ele = n.getElementsByTagName('ele')[0]; const p = [parseFloat(n.getAttribute('lon')), parseFloat(n.getAttribute('lat'))]; if (ele) p.push(parseFloat(ele.textContent)); return p; }).filter((p) => !isNaN(p[0]) && !isNaN(p[1]));
-  if (c.length < 2) return toast('No track points found in this file');
-  addRoute(f.name.replace(/\.gpx$/i, '') || undefined);
-  pts = [c[0].slice(0, 2), c[c.length - 1].slice(0, 2)]; legs = [{ c }];
-  setPlanning(false);
-  drawRoute(); fitRoute(); showPanel('p-routes'); e.target.value = '';
-};
+function fitAll() {
+  const b = new maplibregl.LngLatBounds(); let any = false;
+  routes.forEach((r) => r.legs.forEach((l) => l.c.forEach((p) => { b.extend([p[0], p[1]]); any = true; })));
+  if (any) map.fitBounds(b, { padding: 80, duration: 600 });
+}
+async function loadGpxFiles(files) {
+  let n = 0, last = 0;
+  for (const f of files) {
+    const doc = new DOMParser().parseFromString(await f.text(), 'text/xml');
+    let nodes = [...doc.getElementsByTagName('trkpt')];
+    if (!nodes.length) nodes = [...doc.getElementsByTagName('rtept')];
+    const c = nodes.map((nd) => { const ele = nd.getElementsByTagName('ele')[0]; const p = [parseFloat(nd.getAttribute('lon')), parseFloat(nd.getAttribute('lat'))]; if (ele) p.push(parseFloat(ele.textContent)); return p; }).filter((p) => !isNaN(p[0]) && !isNaN(p[1]));
+    if (c.length < 2) { toast('No track points in ' + f.name); continue; }
+    const nm = f.name.replace(/\.gpx$/i, '') || undefined;
+    if (routes[active] && !routes[active].legs.length && !routes[active].pts.length) { if (nm) routes[active].name = nm; } else addRoute(nm);
+    pts = [c[0].slice(0, 2), c[c.length - 1].slice(0, 2)]; legs = [{ c }];
+    setPlanning(false); drawRoute(); n++;
+  }
+  if (!n) return;
+  if (n > 1) fitAll(); else fitRoute();
+  showPanel('p-routes');
+  toast(n === 1 ? 'Route loaded' : n + ' routes loaded');
+}
+$('file').multiple = true;
+$('file').onchange = async (e) => { const fs = [...e.target.files]; e.target.value = ''; if (fs.length) await loadGpxFiles(fs); };
+let dragN = 0;
+addEventListener('dragenter', (e) => { e.preventDefault(); dragN++; document.body.classList.add('dropping'); });
+addEventListener('dragover', (e) => e.preventDefault());
+addEventListener('dragleave', () => { if (--dragN <= 0) { dragN = 0; document.body.classList.remove('dropping'); } });
+addEventListener('drop', async (e) => {
+  e.preventDefault(); dragN = 0; document.body.classList.remove('dropping');
+  const fs = [...e.dataTransfer.files].filter((f) => /\.gpx$/i.test(f.name));
+  if (!fs.length) return toast('Drop .gpx files');
+  await loadGpxFiles(fs);
+});
 $('r-save').onclick = () => {
   const c = allCoords(); if (c.length < 2) return toast('Nothing to save yet');
   const gpx = `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Senda Maps" xmlns="http://www.topografix.com/GPX/1/1"><trk><name>Senda route</name><trkseg>\n` +
