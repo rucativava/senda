@@ -15,11 +15,12 @@ button{font:inherit;color:inherit}
 .search input{flex:1;background:none;border:0;color:var(--fg);font:inherit;outline:none;min-width:0;font-size:13px}
 .results{left:16px;top:64px;width:380px;display:none;z-index:8}
 .results.show{display:block}
-.tabs{position:fixed;left:412px;top:16px;display:flex;gap:8px;z-index:5}
+.tabs{position:fixed;left:16px;top:72px;width:380px;display:flex;z-index:5}
+.tabs .tab{flex:1;min-width:0;padding:0 8px;box-sizing:border-box;justify-content:center;margin-left:-1px}.tabs .tab:first-child{margin-left:0}
 .tab{background:var(--bg);border:1px solid var(--line);height:48px;padding:0 14px;display:flex;align-items:center;gap:8px;cursor:pointer}
 .tab.on,.row.on,.ib.on,.cell.on,.row.sel{background:var(--y);color:var(--on-y)}
 .tab:active,.row:active,.ib:active,.cell:active{background:var(--fg);color:var(--bg)}
-.panel{left:16px;top:80px;width:380px;z-index:6;display:none;max-height:calc(100% - var(--bh,200px) - 200px);overflow:auto}
+.panel{left:16px;top:120px;width:380px;z-index:6;display:none;max-height:calc(100% - var(--bh,200px) - 240px);overflow:auto;border-top:0}
 .panel.show{display:block}
 h3{margin:0;padding:12px 14px;font-weight:300;font-size:11px;letter-spacing:.08em;color:var(--m);text-transform:uppercase;border-bottom:1px solid var(--line);border-top:1px solid var(--line)}
 .panel h3:first-child{border-top:0}
@@ -49,9 +50,9 @@ h3{margin:0;padding:12px 14px;font-weight:300;font-size:11px;letter-spacing:.08e
  .results{left:8px;right:8px;width:auto;top:calc(max(8px,env(safe-area-inset-top)) + 44px)}
  .tabs{left:8px;right:8px;top:calc(max(8px,env(safe-area-inset-top)) + 52px)}
  .tab{height:40px;padding:0 8px;gap:6px;font-size:12px}
- .tabs{gap:6px}
+ .tabs{width:auto}
  .tab .tri{margin-left:2px}
- .panel{left:8px;right:8px;top:calc(max(8px,env(safe-area-inset-top)) + 100px);width:auto;max-height:calc(100% - var(--bh,150px) - 190px)}
+ .panel{left:8px;right:8px;top:calc(max(8px,env(safe-area-inset-top)) + 92px);width:auto;max-height:calc(100% - var(--bh,150px) - 190px)}
  .ctr{top:auto;bottom:calc(var(--bh,150px) + 8px);right:8px}
  .bottom{left:0;right:0;bottom:0;height:auto;border-left:0;border-right:0;border-bottom:0;padding-bottom:env(safe-area-inset-bottom)}
  .prof{height:80px}
