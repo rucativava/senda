@@ -1,1 +1,1 @@
-{"versionCode": 248, "versionName": "0.133.0", "apk": "senda-248.apk", "notes": "New setting Altitude and slope (Settings > Recording): Automatic, Barometer or Terrain (DEM). Phones without a barometer only offer the terrain."}
+{"versionCode": 249, "versionName": "0.134.0", "apk": "senda-249.apk", "notes": "Notifications while backing up, restoring or uploading to Strava. New: daily backup at a time you choose (Settings > Accounts)."}
