@@ -1,1 +1,1 @@
-{"versionCode": 229, "versionName": "0.122.0", "apk": "senda-229.apk", "notes": "Battery saver has its own menu: choose what it saves on, how often the GPS reads and how far apart points are."}
+{"versionCode": 230, "versionName": "0.122.1", "apk": "senda-230.apk", "notes": "Battery saver on a route: GPS every 20 s, faster only close to a turn. Turn directions come earlier."}
