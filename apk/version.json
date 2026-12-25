@@ -1,1 +1,1 @@
-{"versionCode": 217, "versionName": "0.118.1", "apk": "senda-217.apk", "notes": "Fixes a crash when centring the map before the first GPS position arrives."}
+{"versionCode": 218, "versionName": "0.118.2", "apk": "senda-218.apk", "notes": "Peak view: narrow spikes in the silhouette are trimmed."}
