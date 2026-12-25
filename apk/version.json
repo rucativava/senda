@@ -1,1 +1,1 @@
-{"versionCode": 247, "versionName": "0.132.0", "apk": "senda-247.apk", "notes": "Settings: new Dashboard page (place line, sunrise/sunset/twilight, elevation profile) and a search box at the top of Settings."}
+{"versionCode": 248, "versionName": "0.133.0", "apk": "senda-248.apk", "notes": "New setting Altitude and slope (Settings > Recording): Automatic, Barometer or Terrain (DEM). Phones without a barometer only offer the terrain."}
