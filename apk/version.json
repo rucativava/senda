@@ -1,1 +1,1 @@
-{"versionCode": 203, "versionName": "0.111.2", "apk": "senda-203.apk", "notes": "Dark mode: the white lines of the interface are now a softer grey."}
+{"versionCode": 205, "versionName": "0.111.4", "apk": "senda-205.apk", "notes": "Calmer automatic zoom: it only zooms in when the map is far out, and does it faster. Includes the pan fix for Bent and 3D views."}
