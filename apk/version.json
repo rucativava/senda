@@ -1,1 +1,1 @@
-{"versionCode": 205, "versionName": "0.111.4", "apk": "senda-205.apk", "notes": "Calmer automatic zoom: it only zooms in when the map is far out, and does it faster. Includes the pan fix for Bent and 3D views."}
+{"versionCode": 207, "versionName": "0.112.1", "apk": "senda-207.apk", "notes": "Route menu: New route (plan or import) when none is open, Current route when one is. Follow while recording keeps the recording."}
