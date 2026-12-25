@@ -1,1 +1,1 @@
-{"versionCode": 226, "versionName": "0.120.3", "apk": "senda-226.apk", "notes": "Colour squares sit inside the frame, evenly spread, with a visible + for a custom colour."}
+{"versionCode": 227, "versionName": "0.121.0", "apk": "senda-227.apk", "notes": "Uses less battery: calmer map redraws, quiet when stopped, and a stronger Battery saver (GPS every 20 s, flat map)."}
