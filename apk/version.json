@@ -1,1 +1,1 @@
-{"versionCode": 243, "versionName": "0.128.1", "apk": "senda-243.apk", "notes": "Sign in with Google: anyone can now sign in to their own Google account for the Drive backup, with nothing to set up."}
+{"versionCode": 245, "versionName": "0.130.0", "apk": "senda-245.apk", "notes": "Google Drive backup is now a folder you can open (Senda: one GPX per ride and route, waypoints, settings). New option in Settings > Accounts: upload after each ride."}
