@@ -1,1 +1,1 @@
-{"versionCode": 216, "versionName": "0.118.0", "apk": "senda-216.apk", "notes": "Waypoints: yours now stay for good, with a type (water, camp, food, view, danger, shelter), a note, move and share; GPX waypoints can be kept; Routes shows how many each route has."}
+{"versionCode": 217, "versionName": "0.118.1", "apk": "senda-217.apk", "notes": "Fixes a crash when centring the map before the first GPS position arrives."}
