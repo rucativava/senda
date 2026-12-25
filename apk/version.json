@@ -1,1 +1,1 @@
-{"versionCode": 230, "versionName": "0.122.1", "apk": "senda-230.apk", "notes": "Battery saver on a route: GPS every 20 s, faster only close to a turn. Turn directions come earlier."}
+{"versionCode": 231, "versionName": "0.123.0", "apk": "senda-231.apk", "notes": "Thin solar day bar under the numbers (twilight, sunrise, sunset, where you are). Auto dark mode follows twilight; choose sunset in All settings > Advanced > Appearance."}
