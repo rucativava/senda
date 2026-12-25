@@ -1,1 +1,1 @@
-{"versionCode": 227, "versionName": "0.121.0", "apk": "senda-227.apk", "notes": "Uses less battery: calmer map redraws, quiet when stopped, and a stronger Battery saver (GPS every 20 s, flat map)."}
+{"versionCode": 228, "versionName": "0.121.1", "apk": "senda-228.apk", "notes": "Zoomed out: motorways in orange and red, thin main roads. Includes the battery savings of 0.121.0."}
