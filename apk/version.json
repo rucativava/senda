@@ -1,1 +1,1 @@
-{"versionCode": 275, "versionName": "0.139.16", "apk": "senda-275.apk", "notes": "City map: buildings use one smooth colour at every zoom, light grey patches up close."}
+{"versionCode": 276, "versionName": "0.139.17", "apk": "senda-276.apk", "notes": "City map like a military map: built-up land dark from far zoom, buildings black to zoom 15.5 then light grey; schools and hospitals no longer grey."}
