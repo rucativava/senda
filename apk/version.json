@@ -1,6 +1,1 @@
-{
-  "versionCode": 293,
-  "versionName": "0.145.0",
-  "apk": "senda-293.apk",
-  "notes": "Settings regrouped into seven entries, with all colours together and the dashboard together. More reordered; pull it down to check for updates."
-}
+{"versionCode": 295, "versionName": "0.145.2", "apk": "senda-295.apk", "notes": "Fixed: the cursor stays in its place after you open Settings, another app or turn the screen off and come back. Solar bar clearer at night."}
