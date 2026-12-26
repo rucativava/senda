@@ -1,1 +1,6 @@
-{"versionCode": 284, "versionName": "0.141.6", "apk": "senda-284.apk", "notes": "End route is now Stop following route, and the Undo message is a small outlined box like the rest of the app."}
+{
+  "versionCode": 285,
+  "versionName": "0.141.7",
+  "apk": "senda-285.apk",
+  "notes": "City map: built-up, industrial, commercial and campus patches are white from zoom 13."
+}
