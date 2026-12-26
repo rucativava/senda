@@ -1,1 +1,1 @@
-{"versionCode": 299, "versionName": "0.146.1", "apk": "senda-299.apk", "notes": "Bug and design review: paused time, out-and-back routes, altitude above sea level, routes continue if Android closes the app, and leftover English words translated."}
+{"versionCode": 300, "versionName": "0.147.0", "apk": "senda-300.apk", "notes": "Map styles reduced to five, each light and dark: Carta, Outdoor, OSM, Google and Grey+ (grey with strong contrast)."}
