@@ -1,1 +1,1 @@
-{"versionCode": 278, "versionName": "0.141.0", "apk": "senda-278.apk", "notes": "Waypoint sheet: \"OSM tags here\" lists the OpenStreetMap tags of everything within 25 m of the point, with Copy XML for the raw Overpass answer. Needs signal."}
+{"versionCode": 280, "versionName": "0.141.2", "apk": "senda-280.apk", "notes": "City map: residential land patches white from zoom 15.5; only buildings show."}
