@@ -1,6 +1,6 @@
 {
-  "versionCode": 289,
-  "versionName": "0.142.2",
-  "apk": "senda-289.apk",
-  "notes": "City map: streets thinner at zoom 11 to 13."
+  "versionCode": 291,
+  "versionName": "0.144.0",
+  "apk": "senda-291.apk",
+  "notes": "More: new button to send a tip, suggestion or complaint from inside the app."
 }
