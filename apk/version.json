@@ -1,1 +1,1 @@
-{"versionCode": 251, "versionName": "0.136.0", "apk": "senda-251.apk", "notes": "New option in Settings > Accounts: Import GPX I add in Drive (off by default). Turn it on to bring in files you put in the folder Senda yourself."}
+{"versionCode": 252, "versionName": "0.137.0", "apk": "senda-252.apk", "notes": "Route screen: Add altitude (for routes without it) and Add directions (turn-by-turn, only where the path stays within 20 m of your line). Both save a copy; the original is never changed."}
