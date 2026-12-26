@@ -1,6 +1,6 @@
 {
-  "versionCode": 287,
-  "versionName": "0.142.0",
-  "apk": "senda-287.apk",
-  "notes": "Google Drive sync: renaming a route in Drive renames it on the phone too."
+  "versionCode": 288,
+  "versionName": "0.142.1",
+  "apk": "senda-288.apk",
+  "notes": "City map: all buildings appear together from zoom 15."
 }
