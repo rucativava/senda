@@ -1,6 +1,6 @@
 {
-  "versionCode": 288,
-  "versionName": "0.142.1",
-  "apk": "senda-288.apk",
-  "notes": "City map: all buildings appear together from zoom 15."
+  "versionCode": 289,
+  "versionName": "0.142.2",
+  "apk": "senda-289.apk",
+  "notes": "City map: streets thinner at zoom 11 to 13."
 }
