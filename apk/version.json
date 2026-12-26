@@ -1,1 +1,1 @@
-{"versionCode": 252, "versionName": "0.137.0", "apk": "senda-252.apk", "notes": "Route screen: Add altitude (for routes without it) and Add directions (turn-by-turn, only where the path stays within 20 m of your line). Both save a copy; the original is never changed."}
+{"versionCode": 253, "versionName": "0.138.0", "apk": "senda-253.apk", "notes": "Climbs on the elevation profile are a thin line along the bottom; length and slope show when zoomed in."}
