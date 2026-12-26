@@ -1,6 +1,6 @@
 {
-  "versionCode": 286,
-  "versionName": "0.141.8",
-  "apk": "senda-286.apk",
-  "notes": "City map: buildings black from zoom 13 to 17, light grey only very close."
+  "versionCode": 287,
+  "versionName": "0.142.0",
+  "apk": "senda-287.apk",
+  "notes": "Google Drive sync: renaming a route in Drive renames it on the phone too."
 }
