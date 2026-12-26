@@ -1,6 +1,6 @@
 {
-  "versionCode": 291,
-  "versionName": "0.144.0",
-  "apk": "senda-291.apk",
-  "notes": "More: new button to send a tip, suggestion or complaint from inside the app."
+  "versionCode": 293,
+  "versionName": "0.145.0",
+  "apk": "senda-293.apk",
+  "notes": "Settings regrouped into seven entries, with all colours together and the dashboard together. More reordered; pull it down to check for updates."
 }
