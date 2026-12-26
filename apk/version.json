@@ -1,1 +1,1 @@
-{"versionCode": 261, "versionName": "0.139.2", "apk": "senda-261.apk", "notes": "City map: streets clearer again, especially at night; pedestrian streets drawn as streets. Hills unchanged."}
+{"versionCode": 262, "versionName": "0.139.3", "apk": "senda-262.apk", "notes": "Slope no longer stays on a dash after a GPS gap, a change of altitude source or a weak fix."}
