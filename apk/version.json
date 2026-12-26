@@ -1,1 +1,6 @@
-{"versionCode": 282, "versionName": "0.141.4", "apk": "senda-282.apk", "notes": "City map: built-up, school and hospital patches turn white between zoom 14 and 15."}
+{
+  "versionCode": 283,
+  "versionName": "0.141.5",
+  "apk": "senda-283.apk",
+  "notes": "City map: patches of built-up land, schools and hospitals are white from zoom 14."
+}
