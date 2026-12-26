@@ -1,6 +1,6 @@
 {
-  "versionCode": 285,
-  "versionName": "0.141.7",
-  "apk": "senda-285.apk",
-  "notes": "City map: built-up, industrial, commercial and campus patches are white from zoom 13."
+  "versionCode": 286,
+  "versionName": "0.141.8",
+  "apk": "senda-286.apk",
+  "notes": "City map: buildings black from zoom 13 to 17, light grey only very close."
 }
