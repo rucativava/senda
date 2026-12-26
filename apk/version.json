@@ -1,1 +1,1 @@
-{"versionCode": 250, "versionName": "0.135.0", "apk": "senda-250.apk", "notes": "New sync button in the Routes library: sends changes and brings down routes from your Google Drive. Folders and routes newest first, with dates."}
+{"versionCode": 251, "versionName": "0.136.0", "apk": "senda-251.apk", "notes": "New option in Settings > Accounts: Import GPX I add in Drive (off by default). Turn it on to bring in files you put in the folder Senda yourself."}
