@@ -1,1 +1,1 @@
-{"versionCode": 262, "versionName": "0.139.3", "apk": "senda-262.apk", "notes": "Slope no longer stays on a dash after a GPS gap, a change of altitude source or a weak fix."}
+{"versionCode": 263, "versionName": "0.139.4", "apk": "senda-263.apk", "notes": "Battery saver: the cursor moves straight away when the screen turns on or you touch it, instead of waiting up to 20 seconds."}
