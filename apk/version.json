@@ -1,6 +1,1 @@
-{
-  "versionCode": 283,
-  "versionName": "0.141.5",
-  "apk": "senda-283.apk",
-  "notes": "City map: patches of built-up land, schools and hospitals are white from zoom 14."
-}
+{"versionCode": 284, "versionName": "0.141.6", "apk": "senda-284.apk", "notes": "End route is now Stop following route, and the Undo message is a small outlined box like the rest of the app."}
