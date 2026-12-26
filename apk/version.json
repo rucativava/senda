@@ -1,1 +1,1 @@
-{"versionCode": 277, "versionName": "0.140.0", "apk": "senda-277.apk", "notes": "Simpler route following: one Route menu with End route, a second route halfway while the first waits in black, Undo, and Pause with Resume, Save ride or Discard."}
+{"versionCode": 278, "versionName": "0.141.0", "apk": "senda-278.apk", "notes": "Waypoint sheet: \"OSM tags here\" lists the OpenStreetMap tags of everything within 25 m of the point, with Copy XML for the raw Overpass answer. Needs signal."}
