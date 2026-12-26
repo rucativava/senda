@@ -1,1 +1,1 @@
-{"versionCode": 249, "versionName": "0.134.0", "apk": "senda-249.apk", "notes": "Notifications while backing up, restoring or uploading to Strava. New: daily backup at a time you choose (Settings > Accounts)."}
+{"versionCode": 250, "versionName": "0.135.0", "apk": "senda-250.apk", "notes": "New sync button in the Routes library: sends changes and brings down routes from your Google Drive. Folders and routes newest first, with dates."}
