@@ -1,1 +1,1 @@
-{"versionCode": 324, "versionName": "0.155.2", "apk": "senda-324.apk", "notes": "The gliding map uses less battery: about 10 images a second on straights, 30 in turns and while zooming."}
+{"versionCode": 325, "versionName": "0.156.0", "apk": "senda-325.apk", "notes": "The map uses much less battery while you ride: about 4 steps per GPS reading, and lighter offline styles with the same look."}
