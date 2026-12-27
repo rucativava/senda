@@ -1,1 +1,1 @@
-{"versionCode": 321, "versionName": "0.154.3", "apk": "senda-321.apk", "notes": "Weather text at the top is placed before it is first drawn, so it no longer jumps down after appearing."}
+{"versionCode": 322, "versionName": "0.155.0", "apk": "senda-322.apk", "notes": "Choosing a route just puts it on the map. Record then follows it, in a single tap."}
