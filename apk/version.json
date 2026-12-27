@@ -1,1 +1,1 @@
-{"versionCode": 329, "versionName": "0.159.0", "apk": "senda-329.apk", "notes": "New dashboard statistic Twilight left (time until it is completely dark), and a search box when you pick a dashboard statistic."}
+{"versionCode": 330, "versionName": "0.160.0", "apk": "senda-330.apk", "notes": "Recordings now save the temperature and the wind (speed and direction) in the GPX, from the internet, in the Garmin atemp field that Strava reads."}
