@@ -89,6 +89,25 @@ Dark: `img/*.png`. Light: `img/light/*.png` (same file names). Start with:
 | Route planner | `img/planner.png` | `img/light/planner.png` |
 | Dialog | `img/pause.png` | `img/light/pause.png` |
 
+
+### Gallery (dark left, light right)
+
+| Dark | Light |
+|---|---|
+| ![overview dark](img/overview.png) | ![overview light](img/light/overview.png) |
+| ![recording-track dark](img/recording-track.png) | ![recording-track light](img/light/recording-track.png) |
+| ![dashboard dark](img/dashboard.png) | ![dashboard light](img/light/dashboard.png) |
+| ![more dark](img/more.png) | ![more light](img/light/more.png) |
+| ![settings dark](img/settings.png) | ![settings light](img/light/settings.png) |
+| ![set-map dark](img/set-map.png) | ![set-map light](img/light/set-map.png) |
+| ![map-menu dark](img/map-menu.png) | ![map-menu light](img/light/map-menu.png) |
+| ![style-picker dark](img/style-picker.png) | ![style-picker light](img/light/style-picker.png) |
+| ![library dark](img/library.png) | ![library light](img/light/library.png) |
+| ![planner dark](img/planner.png) | ![planner light](img/light/planner.png) |
+| ![pause dark](img/pause.png) | ![pause light](img/light/pause.png) |
+
+The zip `senda-design-kit.zip` holds this file and all images with the same relative paths, for tools that cannot follow links.
+
 Screenshots are 720 x 1600 px (density 280 dpi) from an Android 13 emulator with a simulated ride.
 
 ## Not to copy
