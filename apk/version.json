@@ -1,1 +1,1 @@
-{"versionCode": 306, "versionName": "0.149.2", "apk": "senda-306.apk", "notes": "Weather at the top follows the map centre: black at your GPS position, red when the map centre is far from you. Smaller to clear the notch."}
+{"versionCode": 307, "versionName": "0.150.0", "apk": "senda-307.apk", "notes": "Routes library: GPX from Drive now show at the top of Newest instead of sinking to the bottom; pull the list down to sync with Drive."}
