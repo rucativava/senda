@@ -1,1 +1,1 @@
-{"versionCode": 318, "versionName": "0.154.0", "apk": "senda-318.apk", "notes": "Altitude: the barometer is no longer shown before it is set right (it read -78 m in Porto); it now calibrates from the phone GPS and the terrain."}
+{"versionCode": 320, "versionName": "0.154.2", "apk": "senda-320.apk", "notes": "Altitude: the barometer is no longer shown before it is set right (it read -78 m in Porto); it now calibrates from the phone GPS and the terrain."}
