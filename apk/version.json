@@ -1,1 +1,1 @@
-{"versionCode": 341, "versionName": "0.167.1", "apk": "senda-341.apk", "notes": "New Settings > Route, alerts and safety > Notifications: for backups, Strava uploads and map downloads choose Everything, Only problems or Nothing. Backup stays quiet unless it fails. Includes the Sky camera from 0.167.0."}
+{"versionCode": 342, "versionName": "0.167.2", "apk": "senda-342.apk", "notes": "Buttons side by side are now always aligned and the same height on every screen and phone size: their text stays on one line and shrinks to fit instead of wrapping."}
