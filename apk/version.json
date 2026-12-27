@@ -1,1 +1,1 @@
-{"versionCode": 330, "versionName": "0.160.0", "apk": "senda-330.apk", "notes": "Recordings now save the temperature and the wind (speed and direction) in the GPX, from the internet, in the Garmin atemp field that Strava reads."}
+{"versionCode": 331, "versionName": "0.161.0", "apk": "senda-331.apk", "notes": "Every 30 minutes while recording, a copy of the ride so far goes to Senda/Recording in your Google Drive (with network). The recording on the phone is saved point by point as before and is never touched."}
