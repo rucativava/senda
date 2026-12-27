@@ -1,1 +1,1 @@
-{"versionCode": 317, "versionName": "0.153.4", "apk": "senda-317.apk", "notes": "Switches to hide temperature, wind and place name at the top (Settings > Map and screen); weather text slightly higher."}
+{"versionCode": 318, "versionName": "0.154.0", "apk": "senda-318.apk", "notes": "Altitude: the barometer is no longer shown before it is set right (it read -78 m in Porto); it now calibrates from the phone GPS and the terrain."}
