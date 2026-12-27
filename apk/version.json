@@ -1,1 +1,1 @@
-{"versionCode": 304, "versionName": "0.149.1", "apk": "senda-304.apk", "notes": "Google map style removed; the style line in the Map menu reads Map Style: <name>."}
+{"versionCode": 306, "versionName": "0.149.2", "apk": "senda-306.apk", "notes": "Weather at the top follows the map centre: black at your GPS position, red when the map centre is far from you. Smaller to clear the notch."}
