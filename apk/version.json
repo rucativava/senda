@@ -1,1 +1,1 @@
-{"versionCode": 357, "versionName": "0.172.0", "apk": "senda-357.apk", "notes": "Each waypoint can show the time left to reach it (tick it in the waypoint sheet). The box is now a small square and you can have several at once."}
+{"versionCode": 359, "versionName": "0.172.2", "apk": "senda-359.apk", "notes": "Elevation profile: your position is always found on the chart, also on long straight stretches with few points, and the chart slides to show it."}
