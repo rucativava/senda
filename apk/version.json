@@ -1,1 +1,1 @@
-{"versionCode": 393, "versionName": "0.185.1", "apk": "senda-393.apk", "notes": "Points downloaded around a route show on the map and in Map > Route points right after the download."}
+{"versionCode": 395, "versionName": "0.185.3", "apk": "senda-395.apk", "notes": "Automatic zoom never takes more than 1 second and only works when the route has turn directions or waypoints ahead."}
