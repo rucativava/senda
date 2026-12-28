@@ -1,1 +1,1 @@
-{"versionCode": 389, "versionName": "0.184.8", "apk": "senda-389.apk", "notes": "Elevation profile: your position is a circle in the app colour, waypoints are white diamonds."}
+{"versionCode": 390, "versionName": "0.184.9", "apk": "senda-390.apk", "notes": "Auto pause no longer stops while you are moving with poor or late GPS; new auto-pause log in Settings > About."}
