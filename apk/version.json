@@ -1,1 +1,1 @@
-{"versionCode": 349, "versionName": "0.170.0", "apk": "senda-349.apk", "notes": "The next-turn panel is now small and discreet while the turn is far, and grows (and turns the screen on) at 500 m or 1 minute. Automatic zoom only works with turn directions ahead. New setting: Turn the screen off after (Settings > Recording > Locked screen)."}
+{"versionCode": 351, "versionName": "0.170.2", "apk": "senda-351.apk", "notes": "Bluetooth remote: Previous track now zooms in and Next track zooms out (they were the wrong way round)."}
