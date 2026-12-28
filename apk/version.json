@@ -1,1 +1,1 @@
-{"versionCode": 362, "versionName": "0.174.1", "apk": "senda-362.apk", "notes": "Slope colours can now be a fine gradient (Settings > Dashboard > Slope colours as gradient) on the map and the elevation profile; off keeps the blocks. Also includes the Bluetooth remote button settings."}
+{"versionCode": 363, "versionName": "0.175.0", "apk": "senda-363.apk", "notes": "Battery saver: the speed uses the saver's GPS readings, one tap on Saver switches it on, and a new option turns off the internet in Senda."}
