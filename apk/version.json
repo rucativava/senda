@@ -1,1 +1,1 @@
-{"versionCode": 351, "versionName": "0.170.2", "apk": "senda-351.apk", "notes": "Bluetooth remote: Previous track now zooms in and Next track zooms out (they were the wrong way round)."}
+{"versionCode": 352, "versionName": "0.171.0", "apk": "senda-352.apk", "notes": "Peak view (and the sky) no longer asks for the screen password: it opens over the lock screen like the map and keeps the screen on while open. Includes the Bluetooth Next/Previous track zoom direction fix."}
