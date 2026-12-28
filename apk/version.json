@@ -1,1 +1,1 @@
-{"versionCode": 377, "versionName": "0.183.3", "apk": "senda-377.apk", "notes": "Waypoints (yours and the route's) now show on the elevation profile with their names. On by default; Settings > Dashboard > Waypoints in profile turns it off."}
+{"versionCode": 378, "versionName": "0.183.4", "apk": "senda-378.apk", "notes": "Fixed: the cursor no longer jumps to a wrong place when you come back from the camera or another app."}
