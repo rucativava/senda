@@ -1,1 +1,1 @@
-{"versionCode": 342, "versionName": "0.167.2", "apk": "senda-342.apk", "notes": "Buttons side by side are now always aligned and the same height on every screen and phone size: their text stays on one line and shrinks to fit instead of wrapping."}
+{"versionCode": 343, "versionName": "0.168.0", "apk": "senda-343.apk", "notes": "New Horizon view while recording (compass drawer HOR, or Settings > Map > Map while recording): tilted map with you low on the screen, zoomed out and the far edge fading, to see towards the horizon. Settings > Map > Horizon reach has 5 levels to try."}
