@@ -1,1 +1,1 @@
-{"versionCode": 347, "versionName": "0.169.2", "apk": "senda-347.apk", "notes": "While recording, the third button at the top says Stop. It asks: Save ride, Pause or Discard. The ride keeps recording until you choose."}
+{"versionCode": 348, "versionName": "0.169.3", "apk": "senda-348.apk", "notes": "The POI notice (loading, zoom in, count) now sits at the top left, under the turn card, instead of over the cursor. In the Map menu, POI icons are black and white when off and in colour with an outline in the app colour when on."}
