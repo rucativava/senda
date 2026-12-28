@@ -1,1 +1,1 @@
-{"versionCode": 344, "versionName": "0.168.1", "apk": "senda-344.apk", "notes": "Bluetooth remote: one tap on Next track zooms in, Previous track zooms out (Settings > Route, alerts and safety > Voice commands). The page also shows the last button the remote sent."}
+{"versionCode": 346, "versionName": "0.169.1", "apk": "senda-346.apk", "notes": "The elevation profile keeps your position in view near its left side (waits 6 s after you touch it). New km marks on the profile in bigger numbers: Settings > Dashboard > Profile km marks (Automatic, 10, 5, 2, 1 km, 500 m, Off)."}
