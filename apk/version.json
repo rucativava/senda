@@ -1,1 +1,1 @@
-{"versionCode": 409, "versionName": "0.189.2", "apk": "senda-409.apk", "notes": "Fixes: long routes stay visible zoomed out; Planner no longer covered by turn/target cards; Route points tile on the Map row; elevation chart hides with no route; place line follows opacity; topography colours from the screen; Ascent left counted like Ascent."}
+{"versionCode": 410, "versionName": "0.189.3", "apk": "senda-410.apk", "notes": "Top bar: the battery icon turns amber while Battery saver is on, and tapping it opens the Battery saver menu."}
