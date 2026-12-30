@@ -1,1 +1,1 @@
-{"versionCode": 407, "versionName": "0.189.0", "apk": "senda-407.apk", "notes": "Discard needs a slide; Senda offered for GPX files; fall alert contacts one by one; planner route name; Peak view GPS prompt; smaller UI fixes."}
+{"versionCode": 409, "versionName": "0.189.2", "apk": "senda-409.apk", "notes": "Fixes: long routes stay visible zoomed out; Planner no longer covered by turn/target cards; Route points tile on the Map row; elevation chart hides with no route; place line follows opacity; topography colours from the screen; Ascent left counted like Ascent."}
