@@ -1,1 +1,1 @@
-{"versionCode": 532, "versionName": "0.195.98", "apk": "senda-532.apk", "notes": "Fixed the map jumping while pinch-zooming in 3D (pinch no longer counts as the two-finger tilt); Peak view sky no longer drags after a pinch."}
+{"versionCode": 533, "versionName": "0.195.99", "apk": "senda-533.apk", "notes": "At the first warning of a turn the map zooms once, instantly, to show you and the junction together, and goes back to the previous zoom after the turn."}
