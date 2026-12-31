@@ -1,1 +1,1 @@
-{"versionCode": 495, "versionName": "0.195.61", "apk": "senda-495.apk", "notes": "Fix: planner routes (Road bike etc.) no longer fail with \"unknown lookup name\" on an older BRouter app: if the adjusted profile is refused, the standard one is used."}
+{"versionCode": 497, "versionName": "0.195.63", "apk": "senda-497.apk", "notes": "Tapping a waypoint on the map opens its options (Go there, Peak view, Share, Edit, Delete) instead of the editor. The waypoint pill always shows time left and arrival. Includes everything before."}
