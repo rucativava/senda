@@ -1,1 +1,1 @@
-{"versionCode": 530, "versionName": "0.195.96", "apk": "senda-530.apk", "notes": "Senda only shows over the lock screen while recording or following a route; the lock screen setting is gone."}
+{"versionCode": 532, "versionName": "0.195.98", "apk": "senda-532.apk", "notes": "Fixed the map jumping while pinch-zooming in 3D (pinch no longer counts as the two-finger tilt); Peak view sky no longer drags after a pinch."}
