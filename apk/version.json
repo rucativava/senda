@@ -1,1 +1,1 @@
-{"versionCode": 476, "versionName": "0.195.43", "apk": "senda-476.apk", "notes": "Two fingers sliding up or down together tilt the map: up goes from 2D to 3D and through the 3D reach levels, down goes back to 2D. Includes everything before."}
+{"versionCode": 477, "versionName": "0.195.44", "apk": "senda-477.apk", "notes": "Carta buildings now follow the zoom steps of a topographic map: grey from zoom 14, dark with a black outline from zoom 15 to 17, light with a black outline from zoom 17. Includes everything before."}
