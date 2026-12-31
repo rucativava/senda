@@ -1,1 +1,1 @@
-{"versionCode": 497, "versionName": "0.195.63", "apk": "senda-497.apk", "notes": "Tapping a waypoint on the map opens its options (Go there, Peak view, Share, Edit, Delete) instead of the editor. The waypoint pill always shows time left and arrival. Includes everything before."}
+{"versionCode": 500, "versionName": "0.195.66", "apk": "senda-500.apk", "notes": "Navigate by Car or Motorcycle has an Avoid tolls tick (also in Routing profiles): roads with a toll are avoided when there is another way."}
