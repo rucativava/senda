@@ -1,1 +1,1 @@
-{"versionCode": 470, "versionName": "0.195.37", "apk": "senda-470.apk", "notes": "Fix: the \"Learn from my saved rides\" box can now be cancelled (Cancel button or Back) and stops by itself after 10 minutes. Includes the route page redesign and everything before."}
+{"versionCode": 472, "versionName": "0.195.39", "apk": "senda-472.apk", "notes": "Tap a waypoint or place: a panel with icon buttons (Go there, Keep, Share, Peak view; for your own waypoints also Edit, Arrival, Delete). The red box shows the full name on two lines. Includes everything before."}
