@@ -1,1 +1,1 @@
-{"versionCode": 490, "versionName": "0.195.58", "apk": "senda-490.apk", "notes": "Settings > Navigation and alerts > What it tells you is now one list with a switch for each thing the app says. Serra is now Mountain range, Municipality is Region (local word per country abroad) and new: Protected area (parks and reserves)."}
+{"versionCode": 495, "versionName": "0.195.61", "apk": "senda-495.apk", "notes": "Fix: planner routes (Road bike etc.) no longer fail with \"unknown lookup name\" on an older BRouter app: if the adjusted profile is refused, the standard one is used."}
