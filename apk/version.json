@@ -1,1 +1,1 @@
-{"versionCode": 457, "versionName": "0.195.25", "apk": "senda-457.apk", "notes": "Route menu: Library, Plan and Import as three big tiles on top; routes below with their own letter and colour (A, B, C), also drawn at the start of each line on the map."}
+{"versionCode": 460, "versionName": "0.195.27", "apk": "senda-460.apk", "notes": "Moving the Hillshade opacity slider now hides the menu and bars and does not darken the map, so you see the final colours."}
