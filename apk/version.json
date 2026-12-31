@@ -1,1 +1,1 @@
-{"versionCode": 533, "versionName": "0.195.99", "apk": "senda-533.apk", "notes": "At the first warning of a turn the map zooms once, instantly, to show you and the junction together, and goes back to the previous zoom after the turn."}
+{"versionCode": 534, "versionName": "0.195.100", "apk": "senda-534.apk", "notes": "Auto zoom follows your speed: about 19 at 10 km/h, 18 at 20 km/h, 16 at 70 km/h, and it also zooms out when you speed up."}
