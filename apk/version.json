@@ -1,1 +1,12 @@
-{"versionCode": 571, "versionName": "0.195.137", "apk": "senda-571.apk", "notes": "New app ID: Senda is now com.sendamaps and installs next to this app. Settings > General > Move to the new Senda sends your routes, recordings, waypoints, settings and downloaded maps to the new app (nothing is deleted here).", "com": {"versionCode": 615, "versionName": "0.195.182", "apk": "senda-com-615.apk", "notes": "Carta zoomed out: highways are red again, railways show the classic black and white stripes, borders are a soft purple band, and the land has two greens."}}
+{
+  "versionCode": 571,
+  "versionName": "0.195.137",
+  "apk": "senda-571.apk",
+  "notes": "New app ID: Senda is now com.sendamaps and installs next to this app. Settings > General > Move to the new Senda sends your routes, recordings, waypoints, settings and downloaded maps to the new app (nothing is deleted here).",
+  "com": {
+    "versionCode": 616,
+    "versionName": "0.195.183",
+    "apk": "senda-com-616.apk",
+    "notes": "New Places type Heritage (castles, palaces, bridges, pelourinhos, ruins, monuments in one option), place names in their own layer, and Map source / Map style / Places open inside one frame."
+  }
+}
