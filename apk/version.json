@@ -1,12 +1,1 @@
-{
-  "versionCode": 571,
-  "versionName": "0.195.137",
-  "apk": "senda-571.apk",
-  "notes": "New app ID: Senda is now com.sendamaps and installs next to this app. Settings > General > Move to the new Senda sends your routes, recordings, waypoints, settings and downloaded maps to the new app (nothing is deleted here).",
-  "com": {
-    "versionCode": 592,
-    "versionName": "0.195.158",
-    "apk": "senda-com-592.apk",
-    "notes": "The app icon is the snow-cap mountain in yellow, the app colour."
-  }
-}
+{"versionCode": 571, "versionName": "0.195.137", "apk": "senda-571.apk", "notes": "New app ID: Senda is now com.sendamaps and installs next to this app. Settings > General > Move to the new Senda sends your routes, recordings, waypoints, settings and downloaded maps to the new app (nothing is deleted here).", "com": {"versionCode": 593, "versionName": "0.195.159", "apk": "senda-com-593.apk", "notes": "When you are standing still and not recording, the position cursor is a round ball with no direction instead of an arrow. The app icon is the yellow snow-cap mountain."}}
