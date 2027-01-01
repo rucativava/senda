@@ -1,1 +1,1 @@
-{"versionCode": 554, "versionName": "0.195.120", "apk": "senda-554.apk", "notes": "Turn warnings now come earlier the faster you go: 12 s before the turn, 4 s for the final one, 8 s for the early beep, and 30% earlier at roundabouts and forks."}
+{"versionCode": 555, "versionName": "0.195.121", "apk": "senda-555.apk", "notes": "Strava heatmap: a new tile in Map draws your own Strava activities. Connect to Strava once more in Settings > Accounts and backup, then tap the tile to read them."}
