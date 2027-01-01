@@ -1,1 +1,1 @@
-{"versionCode": 551, "versionName": "0.195.117", "apk": "senda-551.apk", "notes": "Links to sendamaps.com no longer pull you into the app: only shared routes open in Senda, the rest of the site opens in the browser. New: Settings > General > Open links in Senda."}
+{"versionCode": 552, "versionName": "0.195.118", "apk": "senda-552.apk", "notes": "Map picker: Online on the left and Offline on the right, with a shortcut to offline maps inside Online. The online list is now short, with the most used maps only."}
