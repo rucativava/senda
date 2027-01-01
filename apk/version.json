@@ -1,12 +1,1 @@
-{
-  "versionCode": 571,
-  "versionName": "0.195.137",
-  "apk": "senda-571.apk",
-  "notes": "New app ID: Senda is now com.sendamaps and installs next to this app. Settings > General > Move to the new Senda sends your routes, recordings, waypoints, settings and downloaded maps to the new app (nothing is deleted here).",
-  "com": {
-    "versionCode": 587,
-    "versionName": "0.195.153",
-    "apk": "senda-com-587.apk",
-    "notes": "The app icon everywhere (Settings, shortcuts) is now the mountain with the snow cap."
-  }
-}
+{"versionCode": 571, "versionName": "0.195.137", "apk": "senda-571.apk", "notes": "New app ID: Senda is now com.sendamaps and installs next to this app. Settings > General > Move to the new Senda sends your routes, recordings, waypoints, settings and downloaded maps to the new app (nothing is deleted here).", "com": {"versionCode": 588, "versionName": "0.195.154", "apk": "senda-com-588.apk", "notes": "The place card (long-press or search) now uses the last known position, so it no longer waits for a GPS fix when your position is already on the map."}}
