@@ -1,1 +1,1 @@
-{"versionCode": 549, "versionName": "0.195.115", "apk": "senda-549.apk", "notes": "Test version with an expiry date: it stops opening after 14 days and you install the new one over it. Routes and recordings are kept and a recording is never interrupted. Not to be shared or distributed."}
+{"versionCode": 550, "versionName": "0.195.116", "apk": "senda-550.apk", "notes": "The first-run download card is readable on light maps and the position arrow has a dark outline, so the yellow shows on the OpenStreetMap map."}
