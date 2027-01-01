@@ -1,1 +1,1 @@
-{"versionCode": 555, "versionName": "0.195.121", "apk": "senda-555.apk", "notes": "Strava heatmap: a new tile in Map draws your own Strava activities. Connect to Strava once more in Settings > Accounts and backup, then tap the tile to read them."}
+{"versionCode": 556, "versionName": "0.195.122", "apk": "senda-556.apk", "notes": "Strava heatmap reads your activities by itself (right after you connect, then every few hours). Tap a route to see its details, open it in Strava or add it to your library."}
