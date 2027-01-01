@@ -1,1 +1,12 @@
-{"versionCode": 571, "versionName": "0.195.137", "apk": "senda-571.apk", "notes": "New app ID: Senda is now com.sendamaps and installs next to this app. Settings > General > Move to the new Senda sends your routes, recordings, waypoints, settings and downloaded maps to the new app (nothing is deleted here).", "com": {"versionCode": 617, "versionName": "0.195.184", "apk": "senda-com-617.apk", "notes": "Carta zoomed out: highways and country borders are now grey, and railways keep their stripes but are thinner."}}
+{
+  "versionCode": 571,
+  "versionName": "0.195.137",
+  "apk": "senda-571.apk",
+  "notes": "New app ID: Senda is now com.sendamaps and installs next to this app. Settings > General > Move to the new Senda sends your routes, recordings, waypoints, settings and downloaded maps to the new app (nothing is deleted here).",
+  "com": {
+    "versionCode": 618,
+    "versionName": "0.195.185",
+    "apk": "senda-com-618.apk",
+    "notes": "Place card: Navigate bar with collapsible mode and climbs, action grid with Google Maps, Share and Copy coordinates; no header search box when tapping a place."
+  }
+}
