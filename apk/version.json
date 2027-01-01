@@ -1,1 +1,1 @@
-{"versionCode": 564, "versionName": "0.195.130", "apk": "senda-564.apk", "notes": "The GPS button is readable on a white map when centred on you, and the sun in the sun bar has a thinner outline."}
+{"versionCode": 565, "versionName": "0.195.131", "apk": "senda-565.apk", "notes": "Download: Route data and Wikipedia buttons removed. Routing data now downloads by itself when you plan a route in a new area; Wikipedia is included in New area."}
