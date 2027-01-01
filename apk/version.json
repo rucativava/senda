@@ -1,1 +1,1 @@
-{"versionCode": 550, "versionName": "0.195.116", "apk": "senda-550.apk", "notes": "The first-run download card is readable on light maps and the position arrow has a dark outline, so the yellow shows on the OpenStreetMap map."}
+{"versionCode": 551, "versionName": "0.195.117", "apk": "senda-551.apk", "notes": "Links to sendamaps.com no longer pull you into the app: only shared routes open in Senda, the rest of the site opens in the browser. New: Settings > General > Open links in Senda."}
