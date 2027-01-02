@@ -1,1 +1,12 @@
-{"versionCode": 571, "versionName": "0.195.137", "apk": "senda-571.apk", "notes": "New app ID: Senda is now com.sendamaps and installs next to this app. Settings > General > Move to the new Senda sends your routes, recordings, waypoints, settings and downloaded maps to the new app (nothing is deleted here).", "com": {"versionCode": 633, "versionName": "0.195.200", "apk": "senda-com-633.apk", "notes": "Steps: the phone's step counter while you record. Hold a number on the panel and choose Steps, Steps per minute or Step length (asks for the Physical activity permission)."}}
+{
+  "versionCode": 571,
+  "versionName": "0.195.137",
+  "apk": "senda-571.apk",
+  "notes": "New app ID: Senda is now com.sendamaps and installs next to this app. Settings > General > Move to the new Senda sends your routes, recordings, waypoints, settings and downloaded maps to the new app (nothing is deleted here).",
+  "com": {
+    "versionCode": 635,
+    "versionName": "0.195.202",
+    "apk": "senda-com-635.apk",
+    "notes": "Offline maps made of pictures open too: MBTiles (.mbtiles), RMaps or Locus (.sqlitedb) and plain x/y/z tile databases, found on the phone with the other offline maps."
+  }
+}
