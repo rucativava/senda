@@ -1,12 +1,1 @@
-{
-  "versionCode": 571,
-  "versionName": "0.195.137",
-  "apk": "senda-571.apk",
-  "notes": "New app ID: Senda is now com.sendamaps and installs next to this app. Settings > General > Move to the new Senda sends your routes, recordings, waypoints, settings and downloaded maps to the new app (nothing is deleted here).",
-  "com": {
-    "versionCode": 730,
-    "versionName": "0.195.298",
-    "apk": "senda-com-730.apk",
-    "notes": "Places are now printed on the map like on paper: small ink signs with names, no boxes, no Map menu button. Choose the kinds inside Map > Map style."
-  }
-}
+{"versionCode": 571, "versionName": "0.195.137", "apk": "senda-571.apk", "notes": "New app ID: Senda is now com.sendamaps and installs next to this app. Settings > General > Move to the new Senda sends your routes, recordings, waypoints, settings and downloaded maps to the new app (nothing is deleted here).", "com": {"versionCode": 733, "versionName": "0.195.301", "apk": "senda-com-733.apk", "notes": "Locked screen: the only way to unlock is to hold the More button for 5 seconds (counting down on screen). The warning is now a big yellow box at the top of the screen. Includes everything before."}}
