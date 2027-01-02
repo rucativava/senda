@@ -1,1 +1,12 @@
-{"versionCode": 571, "versionName": "0.195.137", "apk": "senda-571.apk", "notes": "New app ID: Senda is now com.sendamaps and installs next to this app. Settings > General > Move to the new Senda sends your routes, recordings, waypoints, settings and downloaded maps to the new app (nothing is deleted here).", "com": {"versionCode": 741, "versionName": "0.195.309", "apk": "senda-com-741.apk", "notes": "Feedback button (speech bubble) replaces Send a tip or complaint."}}
+{
+  "versionCode": 571,
+  "versionName": "0.195.137",
+  "apk": "senda-571.apk",
+  "notes": "New app ID: Senda is now com.sendamaps and installs next to this app. Settings > General > Move to the new Senda sends your routes, recordings, waypoints, settings and downloaded maps to the new app (nothing is deleted here).",
+  "com": {
+    "versionCode": 742,
+    "versionName": "0.195.310",
+    "apk": "senda-com-742.apk",
+    "notes": "All Portuguese churches and chapels from OpenStreetMap on the map, and Heritage no longer marks old parishes, towers or crosses. Includes everything before."
+  }
+}
