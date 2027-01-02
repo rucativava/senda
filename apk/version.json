@@ -1,12 +1,1 @@
-{
-  "versionCode": 571,
-  "versionName": "0.195.137",
-  "apk": "senda-571.apk",
-  "notes": "New app ID: Senda is now com.sendamaps and installs next to this app. Settings > General > Move to the new Senda sends your routes, recordings, waypoints, settings and downloaded maps to the new app (nothing is deleted here).",
-  "com": {
-    "versionCode": 701,
-    "versionName": "0.195.261",
-    "apk": "senda-com-701.apk",
-    "notes": "Settings > About > Battery data: optional anonymous battery and usage readings to find what drains the battery (no positions, routes or names). Asked once, off unless you allow it; switch, send now and delete in Settings. Merges every earlier build."
-  }
-}
+{"versionCode": 571, "versionName": "0.195.137", "apk": "senda-571.apk", "notes": "New app ID: Senda is now com.sendamaps and installs next to this app. Settings > General > Move to the new Senda sends your routes, recordings, waypoints, settings and downloaded maps to the new app (nothing is deleted here).", "com": {"versionCode": 710, "versionName": "0.195.270", "apk": "senda-com-710.apk", "notes": "Watch: the notification (mirrored by Wear OS and most smartwatches) shows the next turn and distance while following a route, and the average speed while recording. Merges every earlier build."}}
