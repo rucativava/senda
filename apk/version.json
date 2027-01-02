@@ -1,1 +1,12 @@
-{"versionCode": 571, "versionName": "0.195.137", "apk": "senda-571.apk", "notes": "New app ID: Senda is now com.sendamaps and installs next to this app. Settings > General > Move to the new Senda sends your routes, recordings, waypoints, settings and downloaded maps to the new app (nothing is deleted here).", "com": {"versionCode": 729, "versionName": "0.195.297", "apk": "senda-com-729.apk", "notes": "Cycle computer: a Cycle button in the top bar opens a page with big speed and 8 numbers you choose (hold one to change it), the climb you are on, and Pause / Stop buttons. Record moved to the top right, under the zoom buttons. Includes everything before."}}
+{
+  "versionCode": 571,
+  "versionName": "0.195.137",
+  "apk": "senda-571.apk",
+  "notes": "New app ID: Senda is now com.sendamaps and installs next to this app. Settings > General > Move to the new Senda sends your routes, recordings, waypoints, settings and downloaded maps to the new app (nothing is deleted here).",
+  "com": {
+    "versionCode": 730,
+    "versionName": "0.195.298",
+    "apk": "senda-com-730.apk",
+    "notes": "Places are now printed on the map like on paper: small ink signs with names, no boxes, no Map menu button. Choose the kinds inside Map > Map style."
+  }
+}
