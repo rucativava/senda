@@ -1,12 +1,1 @@
-{
-  "versionCode": 571,
-  "versionName": "0.195.137",
-  "apk": "senda-571.apk",
-  "notes": "New app ID: Senda is now com.sendamaps and installs next to this app. Settings > General > Move to the new Senda sends your routes, recordings, waypoints, settings and downloaded maps to the new app (nothing is deleted here).",
-  "com": {
-    "versionCode": 663,
-    "versionName": "0.195.230",
-    "apk": "senda-com-663.apk",
-    "notes": "Vector MBTiles open too (Carta style for Senda/Protomaps files, simple style for OpenMapTiles files), and a WMS server can be added by its GetMap address."
-  }
-}
+{"versionCode": 571, "versionName": "0.195.137", "apk": "senda-571.apk", "notes": "New app ID: Senda is now com.sendamaps and installs next to this app. Settings > General > Move to the new Senda sends your routes, recordings, waypoints, settings and downloaded maps to the new app (nothing is deleted here).", "com": {"versionCode": 664, "versionName": "0.195.231", "apk": "senda-com-664.apk", "notes": "Hillshade and Topography shading: the light now turns with the map, so the shadows always fall to the lower right of each mountain on the screen, whichever way the map points."}}
