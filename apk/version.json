@@ -1,1 +1,12 @@
-{"versionCode": 571, "versionName": "0.195.137", "apk": "senda-571.apk", "notes": "New app ID: Senda is now com.sendamaps and installs next to this app. Settings > General > Move to the new Senda sends your routes, recordings, waypoints, settings and downloaded maps to the new app (nothing is deleted here).", "com": {"versionCode": 767, "versionName": "0.195.335", "apk": "senda-com-767.apk", "notes": "The ruler label on the map is discreet: fainter, just distance and height; place names only in the bottom bar."}}
+{
+  "versionCode": 571,
+  "versionName": "0.195.137",
+  "apk": "senda-571.apk",
+  "notes": "New app ID: Senda is now com.sendamaps and installs next to this app. Settings > General > Move to the new Senda sends your routes, recordings, waypoints, settings and downloaded maps to the new app (nothing is deleted here).",
+  "com": {
+    "versionCode": 769,
+    "versionName": "0.195.337",
+    "apk": "senda-com-769.apk",
+    "notes": "Elevation profile: while you drag to choose a stretch, the map zooms to it live, not only when you lift your finger."
+  }
+}
