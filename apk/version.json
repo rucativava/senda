@@ -1,1 +1,12 @@
-{"versionCode": 571, "versionName": "0.195.137", "apk": "senda-571.apk", "notes": "New app ID: Senda is now com.sendamaps and installs next to this app. Settings > General > Move to the new Senda sends your routes, recordings, waypoints, settings and downloaded maps to the new app (nothing is deleted here).", "com": {"versionCode": 744, "versionName": "0.195.312", "apk": "senda-com-744.apk", "notes": "Feedback in More is a quiet grey link again."}}
+{
+  "versionCode": 571,
+  "versionName": "0.195.137",
+  "apk": "senda-571.apk",
+  "notes": "New app ID: Senda is now com.sendamaps and installs next to this app. Settings > General > Move to the new Senda sends your routes, recordings, waypoints, settings and downloaded maps to the new app (nothing is deleted here).",
+  "com": {
+    "versionCode": 745,
+    "versionName": "0.195.313",
+    "apk": "senda-com-745.apk",
+    "notes": "Churches and other signs no longer disappear when zooming in, and a new bridge sign. Includes everything before."
+  }
+}
