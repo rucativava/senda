@@ -1,12 +1,1 @@
-{
-  "versionCode": 571,
-  "versionName": "0.195.137",
-  "apk": "senda-571.apk",
-  "notes": "New app ID: Senda is now com.sendamaps and installs next to this app. Settings > General > Move to the new Senda sends your routes, recordings, waypoints, settings and downloaded maps to the new app (nothing is deleted here).",
-  "com": {
-    "versionCode": 635,
-    "versionName": "0.195.202",
-    "apk": "senda-com-635.apk",
-    "notes": "Offline maps made of pictures open too: MBTiles (.mbtiles), RMaps or Locus (.sqlitedb) and plain x/y/z tile databases, found on the phone with the other offline maps."
-  }
-}
+{"versionCode": 571, "versionName": "0.195.137", "apk": "senda-571.apk", "notes": "New app ID: Senda is now com.sendamaps and installs next to this app. Settings > General > Move to the new Senda sends your routes, recordings, waypoints, settings and downloaded maps to the new app (nothing is deleted here).", "com": {"versionCode": 628, "versionName": "0.195.195", "apk": "senda-com-628.apk", "notes": "Waypoints menu redone like the Library with quick buttons; pin icon for Waypoints; route GPX waypoints moved to the route sheet."}}
